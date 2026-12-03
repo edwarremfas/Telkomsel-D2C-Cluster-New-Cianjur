@@ -18,6 +18,15 @@ const CONFIG = {
     { name: "Internet Rumah",          art: "home",  desc: "Internet berlangganan untuk rumah. Cek ketersediaan di alamatmu." }
   ],
 
+  // Foto artis/band. Isi name dengan nama artis (boleh dikosongkan, caption otomatis hilang).
+  artists: [
+    { img: "assets/artists/artis-1.jpg",      name: "", alt: "Band empat personel berlatar oranye" },
+    { img: "assets/artists/payung-teduh.jpg", name: "Payung Teduh", alt: "Payung Teduh" },
+    { img: "assets/artists/artis-2.jpg",      name: "", alt: "Band tiga personel" },
+    { img: "assets/artists/artis-3.jpg",      name: "", alt: "Duo musisi pria dan wanita" },
+    { img: "assets/artists/artis-4.jpg",      name: "", alt: "Band dengan vokalis wanita" }
+  ],
+
   // icon: wifi | sim | megaphone | users
   services: [
     { icon: "wifi",      title: "Dukungan konektivitas internet event", text: "Diskusikan kebutuhan koneksi untuk acaramu bersama tim kami." },
@@ -99,6 +108,10 @@ const waLink = (msg) => `https://wa.me/${CONFIG.waNumber}?text=${encodeURICompon
 $("#heroArt").innerHTML = stage(1600, 800, 820, "#4A0008");
 // Visual section support event
 $("#eventArt").innerHTML = stage(800, 640, 60, "#0B1220") ;
+
+// Foto artis
+$("#artists").innerHTML = CONFIG.artists.map(a => `
+  <li class="artist"><img src="${a.img}" alt="${a.alt}" loading="lazy" width="360" height="360">${a.name ? `<span>${a.name}</span>` : ""}</li>`).join("");
 
 // Produk
 $("#products").innerHTML = CONFIG.products.map(p => `
