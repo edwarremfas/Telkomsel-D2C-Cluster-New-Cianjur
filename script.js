@@ -3,8 +3,9 @@
    ============================================================ */
 const CONFIG = {
   // Nomor WhatsApp format internasional tanpa + / spasi / 0 di depan
-  waNumber: "628XXXXXXXXXX",
-  waDisplay: "08XX-XXXX-XXXX",
+  waNumber: "6285322225556",
+  waDisplay: "+62 853-2222-5556",
+  waName: "Team Leader DS Cluster New Cianjur",
   instagram: "telkomsel_dsnewclustercianjur",
   location: "Cianjur, Jawa Barat",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Cianjur",
@@ -118,7 +119,7 @@ $("#products").innerHTML = CONFIG.products.map(p => `
     <div class="card-body">
       <h3>${p.name}</h3>
       <p>${p.desc}</p>
-      <a class="btn btn-ghost" data-wa="Halo kak, saya mau tanya ${p.name}.">Pelajari Lebih Lanjut${icon("arrow", 18)}</a>
+      <button type="button" class="btn btn-ghost" data-detail="${p.name}" aria-haspopup="dialog">Pelajari Lebih Lanjut${icon("arrow", 18)}</button>
     </div>
   </article>`).join("");
 
@@ -153,12 +154,63 @@ const ig = `https://www.instagram.com/${CONFIG.instagram}/`;
 $("#igLink").href = ig;
 $("#igText").href = ig; $("#igText").textContent = "@" + CONFIG.instagram;
 $("#footIg").href = ig; $("#footIg").textContent = "Instagram @" + CONFIG.instagram;
-$("#waText").textContent = CONFIG.waDisplay;
+$("#waText").textContent = CONFIG.waDisplay + " (" + CONFIG.waName + ")";
 $("#footWa").textContent = "WhatsApp " + CONFIG.waDisplay;
 $("#mapLink").href = CONFIG.mapUrl; $("#mapLink").textContent = CONFIG.location;
 $("#footLoc").textContent = CONFIG.location;
 $("#hours").textContent = CONFIG.hours;
 $("#year").textContent = new Date().getFullYear();
+
+// Panel detail produk (isi dari produk.js)
+const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const tgl = (s) => new Date(s + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+
+const pd = document.createElement("div");
+pd.className = "pd";
+pd.innerHTML = `<div class="pd-overlay" data-close></div>
+  <aside class="pd-panel" role="dialog" aria-modal="true" aria-labelledby="pdTitle" tabindex="-1">
+    <div class="pd-head"><h3 id="pdTitle"></h3><button type="button" class="pd-x" data-close aria-label="Tutup">&times;</button></div>
+    <div class="pd-body" id="pdBody"></div>
+  </aside>`;
+document.body.appendChild(pd);
+let pdLast = null;
+
+function openDetail(name, trigger) {
+  const data = (window.PRODUK || {})[name] || {};
+  const today = todayStr();
+  const aktif = (data.paket || []).filter(x => (!x.mulai || x.mulai <= today) && (!x.sampai || x.sampai >= today));
+  const groups = [];
+  aktif.forEach(x => { const m = x.merek || ""; let g = groups.find(k => k.m === m); if (!g) { g = { m, items: [] }; groups.push(g); } g.items.push(x); });
+  $("#pdTitle").textContent = name;
+  $("#pdBody").innerHTML =
+    (data.gambar ? `<img class="pd-img" src="${esc(data.gambar)}" alt="Poster promo ${esc(name)}" loading="lazy">` : "") +
+    (data.ringkasan ? `<p class="pd-sum">${esc(data.ringkasan)}</p>` : "") +
+    `<h4>Promo &amp; paket minggu ini</h4>` +
+    (aktif.length ? groups.map(g => (g.m && groups.length > 1 ? `<h5 class="pd-brand">${esc(g.m)}</h5>` : "") + g.items.map(x => `
+      <div class="pd-item">
+        <div class="pd-row"><b>${esc(x.nama)}</b><span class="pd-price">${x.harga ? esc(x.harga) : "<em>Tanya harga</em>"}</span></div>
+        ${x.keterangan ? `<p>${esc(x.keterangan)}</p>` : ""}
+        ${x.sampai ? `<small>Berlaku sampai ${tgl(x.sampai)}</small>` : ""}
+        <a class="btn btn-red btn-sm" data-wa="Halo kak, saya mau pesan ${esc(x.nama)} (${esc(name)}).">Pesan via WhatsApp</a>
+      </div>`).join("")).join("") : `<p class="pd-empty">Info promo minggu ini segera hadir. Tanyakan langsung lewat WhatsApp ya.</p>`) +
+    ((data.syarat && data.syarat.length) ? `<h4>Syarat</h4><ul class="pd-terms">${data.syarat.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
+    (data.diperbarui ? `<p class="pd-upd">Diperbarui ${tgl(data.diperbarui)}</p>` : "") +
+    `<a class="btn btn-red pd-cta" data-wa="Halo kak, saya mau tanya ${esc(name)}.">Tanya via WhatsApp</a>`;
+  pd.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+  pdLast = trigger;
+  pd.classList.add("open");
+  document.body.classList.add("pd-lock");
+  pd.querySelector(".pd-x").focus();
+}
+function closeDetail() {
+  pd.classList.remove("open");
+  document.body.classList.remove("pd-lock");
+  if (pdLast) pdLast.focus();
+}
+document.querySelectorAll("[data-detail]").forEach(b => b.addEventListener("click", () => openDetail(b.dataset.detail, b)));
+pd.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeDetail(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pd.classList.contains("open")) closeDetail(); });
 
 // Semua tombol data-wa
 document.querySelectorAll("[data-wa]").forEach(a => {
