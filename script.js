@@ -21,7 +21,7 @@ const CONFIG = {
   // Foto artis/band. Isi name dengan nama artis (boleh dikosongkan, caption otomatis hilang).
   artists: [
     { img: "assets/artists/artis-1.jpg",      name: "", alt: "Band empat personel berlatar oranye" },
-    { img: "assets/artists/payung-teduh.jpg", name: "Payung Teduh", alt: "Payung Teduh" },
+    { img: "assets/artists/payung-teduh.jpg", name: "", alt: "Payung Teduh" },
     { img: "assets/artists/artis-2.jpg",      name: "", alt: "Band tiga personel" },
     { img: "assets/artists/artis-3.jpg",      name: "", alt: "Duo musisi pria dan wanita" },
     { img: "assets/artists/artis-4.jpg",      name: "", alt: "Band dengan vokalis wanita" }
@@ -104,8 +104,6 @@ ART.stage = (w, h) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMi
 const $ = (s, el = document) => el.querySelector(s);
 const waLink = (msg) => `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(msg)}`;
 
-// Latar hero: panggung + penonton
-$("#heroArt").innerHTML = stage(1600, 800, 820, "#4A0008");
 // Visual section support event
 $("#eventArt").innerHTML = stage(800, 640, 60, "#0B1220") ;
 
