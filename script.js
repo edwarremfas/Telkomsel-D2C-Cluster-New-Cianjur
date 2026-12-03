@@ -1,5 +1,5 @@
 /* ============================================================
-   EDIT DI SINI SAJA — semua isi yang sering berubah ada di CONFIG
+   EDIT DI SINI SAJA — isi yang sering berubah ada di CONFIG
    ============================================================ */
 const CONFIG = {
   // Nomor WhatsApp format internasional tanpa + / spasi / 0 di depan
@@ -10,55 +10,142 @@ const CONFIG = {
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Cianjur",
   hours: "Setiap hari, 08.00–17.00 WIB",
 
+  // art: sim | data | orbit | home
   products: [
-    { name: "Paket Data Internet", desc: "Kuota harian, bulanan, atau khusus streaming dan media sosial." },
-    { name: "Kartu Perdana", desc: "Kartu baru lengkap dengan bantuan aktivasi dan registrasi." },
-    { name: "Telkomsel Halo", desc: "Layanan pascabayar untuk pemakaian rutin dengan tagihan bulanan." },
-    { name: "Telkomsel Orbit", desc: "Modem WiFi untuk internet di rumah atau kos tanpa pasang kabel." },
-    { name: "IndiHome", desc: "Internet rumah berlangganan. Cek ketersediaan di alamatmu." }
+    { name: "Kartu Perdana Telkomsel", art: "sim",   desc: "Kartu baru dengan bantuan aktivasi dan registrasi dari tim kami." },
+    { name: "Paket Data Internet",     art: "data",  desc: "Pilihan kuota harian dan bulanan untuk streaming, belajar, dan bekerja." },
+    { name: "Telkomsel Orbit",         art: "orbit", desc: "Modem WiFi untuk internet di rumah atau kos tanpa pasang kabel." },
+    { name: "Internet Rumah",          art: "home",  desc: "Internet berlangganan untuk rumah. Cek ketersediaan di alamatmu." }
   ],
 
-  // Ganti dengan promo & event asli. Hapus baris yang tidak dipakai.
+  // icon: wifi | sim | megaphone | users
+  services: [
+    { icon: "wifi",      title: "Dukungan konektivitas internet event", text: "Diskusikan kebutuhan koneksi untuk acaramu bersama tim kami." },
+    { icon: "sim",       title: "Kebutuhan kartu perdana dan paket data", text: "Penyediaan kartu perdana dan paket data untuk panitia atau peserta." },
+    { icon: "megaphone", title: "Dukungan kegiatan promosi dan aktivasi", text: "Bantuan untuk kegiatan promosi dan aktivasi produk di lokasi acara." },
+    { icon: "users",     title: "Solusi komunikasi untuk kegiatan dan acara", text: "Masukan kebutuhan komunikasi sesuai skala dan jenis kegiatan." }
+  ],
+
+  // art: promo | stage | collab. featured: true tampil besar. Ganti dengan promo & event asli.
   events: [
-    { date: "Bulan ini", title: "Promo paket data", text: "Tanya sales untuk penawaran paket terbaru bulan ini." },
-    { date: "Segera", title: "Event di Cianjur", text: "Jadwal event dan booth kami diumumkan lewat Instagram." },
-    { date: "Setiap saat", title: "Kerja sama acara", text: "Butuh booth atau kerja sama untuk acara sekolah atau komunitas? Hubungi kami." }
+    { featured: true, art: "stage", tag: "Event", date: "Segera", title: "Event di Cianjur", text: "Jadwal event dan booth kami diumumkan lewat Instagram." },
+    { art: "promo", tag: "Promo", date: "Bulan ini", title: "Promo paket data", text: "Tanyakan penawaran paket terbaru bulan ini ke tim kami." },
+    { art: "collab", tag: "Kerja sama", date: "Setiap saat", title: "Kerja sama acara", text: "Butuh dukungan untuk acara sekolah atau komunitas? Hubungi kami." }
   ]
 };
 
-/* ============================================================ */
+/* ====================== ILUSTRASI (SVG buatan sendiri) ====================== */
+const rng = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const icon = (n, s = 24) => `<svg class="ic" width="${s}" height="${s}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+function crowd(w, h, fill) {
+  const r = rng(11); let out = "";
+  for (let row = 2; row >= 0; row--) {
+    const baseY = h - row * 38, op = row === 0 ? 0.92 : row === 1 ? 0.7 : 0.5;
+    out += `<g fill="${fill}" stroke="${fill}" opacity="${op}">`;
+    for (let x = -20; x < w + 40; x += 44 + r() * 20) {
+      const cx = x + r() * 18, hr = 11 + r() * 4, hy = baseY - 68 - r() * 24;
+      out += `<circle cx="${cx.toFixed(0)}" cy="${hy.toFixed(0)}" r="${hr.toFixed(1)}" stroke="none"/>`;
+      out += `<path stroke="none" d="M${(cx-32).toFixed(0)} ${h+12}Q${(cx-30).toFixed(0)} ${(hy+hr+6).toFixed(0)} ${cx.toFixed(0)} ${(hy+hr+4).toFixed(0)}Q${(cx+30).toFixed(0)} ${(hy+hr+6).toFixed(0)} ${(cx+32).toFixed(0)} ${h+12}Z"/>`;
+      if (r() > 0.62) {
+        const d = r() > 0.5 ? 1 : -1;
+        out += `<path fill="none" stroke-width="7" stroke-linecap="round" d="M${(cx+d*22).toFixed(0)} ${(hy+hr+16).toFixed(0)}L${(cx+d*(34+r()*8)).toFixed(0)} ${(hy-hr-18-r()*10).toFixed(0)}"/>`;
+      }
+    }
+    out += "</g>";
+  }
+  return out;
+}
+
+function stage(w, h, x0, crowdFill) {
+  const ty = h * 0.13, by = ty + h * 0.075, line = 'stroke="#fff" stroke-opacity=".28" stroke-width="3" fill="none"';
+  let s = `<defs><linearGradient id="beam${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+  const xs = [0.12, 0.3, 0.5, 0.7, 0.88].map(f => x0 + (w - x0) * f);
+  xs.forEach((x, i) => {
+    const lean = (i - 2) * 70;
+    s += `<polygon fill="url(#beam${w})" opacity="${i % 2 ? .55 : .8}" points="${x-7},${by} ${x+7},${by} ${x+lean+120},${h} ${x+lean-120},${h}"/>`;
+  });
+  s += `<path ${line} d="M${x0} ${ty}H${w}M${x0} ${by}H${w}"/>`;
+  let z = `M${x0} ${ty}`;
+  for (let x = x0; x < w; x += 56) z += `L${x+28} ${by}L${x+56} ${ty}`;
+  s += `<path ${line} d="${z}"/>`;
+  const tx = w - w * 0.06;
+  s += `<path ${line} d="M${tx} ${ty}V${h*0.75}M${tx+44} ${ty}V${h*0.75}"/>`;
+  let t = `M${tx} ${ty}`;
+  for (let y = ty; y < h * 0.75; y += 56) t += `L${tx+44} ${y+28}L${tx} ${y+56}`;
+  s += `<path ${line} d="${t}"/>`;
+  xs.forEach(x => { s += `<circle cx="${x}" cy="${by+6}" r="9" fill="#fff" opacity=".9"/>`; });
+  return s + crowd(w, h, crowdFill);
+}
+
+const GRAD = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+
+const ART = {
+  sim: `<svg viewBox="0 0 320 190" role="img" aria-label="Ilustrasi kartu perdana"><defs>${GRAD("gSim","#F2343B","#A90012")}</defs><ellipse cx="160" cy="172" rx="84" ry="8" fill="#172337" opacity=".12"/><g transform="rotate(-8 160 95)"><path fill="url(#gSim)" d="M114 18h62l34 32v112a8 8 0 0 1-8 8h-88a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8Z"/><rect x="124" y="58" width="32" height="25" rx="5" fill="#E3B04B"/><path d="M124 70h32M140 58v25" stroke="#B88A2E" stroke-width="1.5"/><g fill="#fff" opacity=".92"><rect x="126" y="118" width="7" height="10" rx="2"/><rect x="137" y="108" width="7" height="20" rx="2"/><rect x="148" y="96" width="7" height="32" rx="2"/></g><text x="124" y="150" font-size="12" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">Telkomsel</text></g></svg>`,
+  data: `<svg viewBox="0 0 320 190" role="img" aria-label="Ilustrasi ponsel dengan paket data"><defs>${GRAD("gData","#F2343B","#A90012")}</defs><circle cx="72" cy="62" r="24" fill="#EC1D25" opacity=".12"/><circle cx="256" cy="128" r="32" fill="#172337" opacity=".08"/><rect x="118" y="12" width="84" height="166" rx="15" fill="#172337"/><rect x="124" y="22" width="72" height="146" rx="10" fill="url(#gData)"/><text x="160" y="92" font-size="28" font-weight="800" fill="#fff" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">GB</text><g fill="#fff" opacity=".9"><rect x="138" y="124" width="7" height="10" rx="2"/><rect x="149" y="116" width="7" height="18" rx="2"/><rect x="160" y="108" width="7" height="26" rx="2"/><rect x="171" y="100" width="7" height="34" rx="2"/></g></svg>`,
+  orbit: `<svg viewBox="0 0 320 190" role="img" aria-label="Ilustrasi modem WiFi"><ellipse cx="160" cy="172" rx="70" ry="7" fill="#172337" opacity=".12"/><path d="M128 40a46 46 0 0 1 64 0M141 53a28 28 0 0 1 38 0" stroke="#EC1D25" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="108" y="66" width="104" height="100" rx="16" fill="#fff" stroke="#172337" stroke-width="3"/><rect x="108" y="126" width="104" height="10" fill="#EC1D25"/><text x="160" y="105" font-size="15" font-weight="800" fill="#172337" text-anchor="middle" letter-spacing="2" font-family="Plus Jakarta Sans,sans-serif">ORBIT</text><g fill="#172337"><circle cx="138" cy="151" r="3.5"/><circle cx="152" cy="151" r="3.5"/><circle cx="166" cy="151" r="3.5"/></g></svg>`,
+  home: `<svg viewBox="0 0 320 190" role="img" aria-label="Ilustrasi rumah dengan internet"><ellipse cx="160" cy="174" rx="82" ry="7" fill="#172337" opacity=".12"/><path d="M100 98 160 44l60 54v70H100Z" fill="#fff" stroke="#172337" stroke-width="3" stroke-linejoin="round"/><path d="M136 118a34 34 0 0 1 48 0M146 130a18 18 0 0 1 28 0" stroke="#EC1D25" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="160" cy="144" r="5" fill="#EC1D25"/></svg>`,
+  promo: `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice"><defs>${GRAD("gP","#A90012","#EC1D25")}</defs><rect width="640" height="400" fill="url(#gP)"/><g fill="#fff"><rect x="410" y="210" width="40" height="110" rx="8" opacity=".35"/><rect x="465" y="160" width="40" height="160" rx="8" opacity=".5"/><rect x="520" y="105" width="40" height="215" rx="8" opacity=".7"/><rect x="575" y="50" width="40" height="270" rx="8" opacity=".9"/></g><g fill="none" stroke="#fff" opacity=".25" stroke-width="3"><circle cx="150" cy="120" r="60"/><circle cx="150" cy="120" r="100"/><circle cx="150" cy="120" r="140"/></g></svg>`,
+  stage: null,
+  collab: `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice"><defs>${GRAD("gC","#172337","#3A1A2A")}</defs><rect width="640" height="400" fill="url(#gC)"/><g fill="none" stroke="#EC1D25" stroke-width="3" opacity=".6"><circle cx="470" cy="150" r="70"/><circle cx="470" cy="150" r="110"/><circle cx="470" cy="150" r="150"/></g><g transform="translate(410 90) scale(5)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></g></svg>`
+};
+ART.stage = (w, h) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs>${GRAD("gS","#172337","#7A0A16")}</defs><rect width="${w}" height="${h}" fill="url(#gS)"/>${stage(w, h, w*0.08, "#0B1220")}</svg>`;
+
+/* ====================== RENDER ====================== */
 const $ = (s, el = document) => el.querySelector(s);
-const waLink = (msg) =>
-  `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(msg)}`;
+const waLink = (msg) => `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(msg)}`;
+
+// Latar hero: panggung + penonton
+$("#heroArt").innerHTML = stage(1600, 800, 820, "#4A0008");
+// Visual section support event
+$("#eventArt").innerHTML = stage(800, 640, 60, "#0B1220") ;
 
 // Produk
-$("#products").innerHTML = CONFIG.products.map((p, i) => `
-  <li class="row">
-    <div class="row-main"><h3>${p.name}</h3><p>${p.desc}</p></div>
-    <a class="btn btn-ghost" data-wa="Halo kak, saya mau tanya ${p.name}.">Tanya ${p.name.split(" ")[0]}</a>
-  </li>`).join("");
+$("#products").innerHTML = CONFIG.products.map(p => `
+  <article class="card">
+    <div class="card-art">${ART[p.art]}</div>
+    <div class="card-body">
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      <a class="btn btn-ghost" data-wa="Halo kak, saya mau tanya ${p.name}.">Pelajari Lebih Lanjut${icon("arrow", 18)}</a>
+    </div>
+  </article>`).join("");
 
-// Event
-$("#events").innerHTML = CONFIG.events.map(e => `
-  <li class="event">
-    <time>${e.date}</time>
-    <div><h3>${e.title}</h3><p>${e.text}</p></div>
-  </li>`).join("");
+// Layanan support event
+$("#services").innerHTML = CONFIG.services.map(s => `
+  <li><span class="svc-ic">${icon(s.icon, 24)}</span><div><h3>${s.title}</h3><p>${s.text}</p></div></li>`).join("");
+
+// Promo & event (yang featured tampil pertama dan besar)
+const evs = [...CONFIG.events].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+$("#events").innerHTML = evs.map(e => `
+  <article class="promo ${e.featured ? "featured" : ""}">
+    <div class="promo-art" aria-hidden="true">${typeof ART[e.art] === "function" ? ART[e.art](640, 400) : ART[e.art]}</div>
+    <div class="promo-body">
+      <p class="promo-meta"><span>${e.tag}</span>${e.date}</p>
+      <h3>${e.title}</h3>
+      <p>${e.text}</p>
+      <a class="btn btn-white btn-sm" data-wa="Halo kak, saya mau info lebih lanjut tentang ${e.title}.">Info lebih lanjut${icon("arrow", 16)}</a>
+    </div>
+  </article>`).join("");
 
 // Select form
 $("select[name=produk]").innerHTML =
   `<option value="">Pilih kebutuhan</option>` +
   CONFIG.products.map(p => `<option>${p.name}</option>`).join("") +
-  `<option>Lainnya</option>`;
+  `<option>Support Event</option><option>Lainnya</option>`;
 
-// Link & teks kontak
+// Footer layanan
+$("#footServices").innerHTML = CONFIG.products.map(p => `<li>${p.name}</li>`).join("") + `<li>Support Event</li>`;
+
+// Kontak
 const ig = `https://www.instagram.com/${CONFIG.instagram}/`;
 $("#igLink").href = ig;
-$("#igText").href = ig;
-$("#igText").textContent = "@" + CONFIG.instagram;
+$("#igText").href = ig; $("#igText").textContent = "@" + CONFIG.instagram;
+$("#footIg").href = ig; $("#footIg").textContent = "Instagram @" + CONFIG.instagram;
 $("#waText").textContent = CONFIG.waDisplay;
-$("#mapLink").href = CONFIG.mapUrl;
-$("#mapLink").textContent = CONFIG.location;
+$("#footWa").textContent = "WhatsApp " + CONFIG.waDisplay;
+$("#mapLink").href = CONFIG.mapUrl; $("#mapLink").textContent = CONFIG.location;
+$("#footLoc").textContent = CONFIG.location;
 $("#hours").textContent = CONFIG.hours;
 $("#year").textContent = new Date().getFullYear();
 
@@ -73,9 +160,7 @@ document.querySelectorAll("[data-wa]").forEach(a => {
 $("#orderForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.target;
-  const nama = f.nama.value.trim();
-  const produk = f.produk.value;
-  const catatan = f.catatan.value.trim();
+  const nama = f.nama.value.trim(), produk = f.produk.value, catatan = f.catatan.value.trim();
   if (!nama || !produk) { $("#formErr").hidden = false; return; }
   $("#formErr").hidden = true;
   let msg = `Halo kak, saya ${nama}. Saya mau tanya ${produk}.`;
