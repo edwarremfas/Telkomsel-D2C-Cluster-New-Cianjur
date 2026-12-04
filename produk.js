@@ -16,7 +16,7 @@
 
    gambar (opsional, per produk): poster promo yang tampil di atas panel.
 
-   CATATAN: Kartu Perdana sudah isi asli dari poster; tiga produk lain masih CONTOH.
+   CATATAN: semua produk sudah berisi dari poster (Kartu Perdana, Paket Data, Orbit, Internet Rumah).
    ============================================================ */
 window.PRODUK = {
   "Kartu Perdana Telkomsel": {
@@ -94,9 +94,29 @@ window.PRODUK = {
   },
   "Internet Rumah": {
     diperbarui: "2026-12-04",
-    ringkasan: "Internet berlangganan untuk rumah. Cek ketersediaan di alamatmu.",
+    gambar: "assets/promo/internet-rumah.jpg",
+    ringkasan: "IndiHome by Telkomsel. Biaya awal hanya 99 ribu! Pilih paket sesuai kebutuhan keluarga. Cek ketersediaan di alamatmu.",
     paket: [
-      { nama: "Contoh Paket Rumah", harga: "Rp XX.000 / bulan", keterangan: "Isi kecepatan dan promo pasang di sini.", mulai: "2026-12-01", sampai: "2026-12-31" }
+      { merek: "Internet", nama: "Internet 75 Mbps", harga: "Rp 240.000", keterangan: "Kecepatan 75 Mbps, bisa naik hingga 200 Mbps (berlaku 90 hari). Bonus: Vision+, Disney+ Hotstar, Viu, MAXstream" },
+      { merek: "Internet", nama: "Internet 100 Mbps", harga: "Rp 270.000", keterangan: "Kecepatan 100 Mbps, bisa naik hingga 300 Mbps (berlaku 180 hari). Bonus: Vision+, Disney+ Hotstar, Viu, MAXstream" },
+      { merek: "Internet", nama: "Internet 150 Mbps", harga: "Rp 300.000", keterangan: "Kecepatan 150 Mbps, bisa naik hingga 500 Mbps (berlaku 180 hari). Bonus: Vision+, Disney+ Hotstar, Viu, MAXstream" },
+      { merek: "Internet", nama: "Internet 200 Mbps", harga: "Rp 325.000", keterangan: "Kecepatan 200 Mbps, bisa naik hingga 500 Mbps (berlaku 180 hari). Bonus: Vision+, Disney+ Hotstar, Viu, MAXstream" },
+      { merek: "Internet", nama: "Internet 300 Mbps", harga: "Rp 475.000", keterangan: "Kecepatan 300 Mbps, bisa naik hingga 500 Mbps (berlaku 300 hari). Bonus: Netflix, Vision+, Disney+ Hotstar, MAXstream" },
+      { merek: "Internet + Game", nama: "Internet + Game 75 Mbps", harga: "Rp 290.000", keterangan: "Kecepatan 75 Mbps, bisa naik hingga 200 Mbps (berlaku 90 hari). Bonus: Free Fire, PUBG, Metalake, Kuvede + 2 benefit game lainnya" },
+      { merek: "Internet + Game", nama: "Internet + Game 100 Mbps", harga: "Rp 320.000", keterangan: "Kecepatan 100 Mbps, bisa naik hingga 300 Mbps (berlaku 180 hari). Bonus: Free Fire, PUBG, Metalake, Kuvede + 2 benefit game lainnya" },
+      { merek: "Internet + Game", nama: "Internet + Game 150 Mbps", harga: "Rp 350.000", keterangan: "Kecepatan 150 Mbps, bisa naik hingga 500 Mbps (berlaku 180 hari). Bonus: Free Fire, PUBG, Metalake, Kuvede + 2 benefit game lainnya" },
+      { merek: "Internet + Game", nama: "Internet + Game 200 Mbps", harga: "Rp 375.000", keterangan: "Kecepatan 200 Mbps, bisa naik hingga 500 Mbps (berlaku 180 hari). Bonus: Free Fire, PUBG, Metalake, Kuvede + 2 benefit game lainnya" },
+      { merek: "Internet + Game", nama: "Internet + Game 300 Mbps", harga: "Rp 525.000", keterangan: "Kecepatan 300 Mbps, bisa naik hingga 500 Mbps (berlaku 300 hari). Bonus: Free Fire, PUBG, Metalake, Kuvede + 2 benefit game lainnya" },
+      { merek: "Internet + Movie Complete", nama: "Internet + Movie Complete 75 Mbps", harga: "Rp 350.000", keterangan: "Kecepatan 75 Mbps, bisa naik hingga 200 Mbps (berlaku 90 hari). Bonus: Netflix, Vidio, Vision+, Disney+ Hotstar + 5 aplikasi lainnya" },
+      { merek: "Internet + Movie Complete", nama: "Internet + Movie Complete 100 Mbps", harga: "Rp 380.000", keterangan: "Kecepatan 100 Mbps, bisa naik hingga 300 Mbps (berlaku 180 hari). Bonus: Netflix, Vidio, Vision+, Disney+ Hotstar + 5 aplikasi lainnya" },
+      { merek: "Internet + Movie Complete", nama: "Internet + Movie Complete 150 Mbps", harga: "Rp 410.000", keterangan: "Kecepatan 150 Mbps, bisa naik hingga 500 Mbps (berlaku 180 hari). Bonus: Netflix, Vidio, Vision+, Disney+ Hotstar + 5 aplikasi lainnya" },
+      { merek: "Internet + Movie Complete", nama: "Internet + Movie Complete 200 Mbps", harga: "Rp 435.000", keterangan: "Kecepatan 200 Mbps, bisa naik hingga 500 Mbps (berlaku 180 hari). Bonus: Netflix, Vidio, Vision+, Disney+ Hotstar + 5 aplikasi lainnya" },
+      { merek: "Internet + Movie Complete", nama: "Internet + Movie Complete 300 Mbps", harga: "Rp 585.000", keterangan: "Kecepatan 300 Mbps, bisa naik hingga 500 Mbps (berlaku 300 hari). Bonus: Netflix, Vidio, Vision+, Disney+ Hotstar + 5 aplikasi lainnya" },
+      { merek: "Internet + MAXStream TV", nama: "Internet + MAXStream TV 75 Mbps", harga: "Rp 385.000", keterangan: "Kecepatan 75 Mbps, bisa naik hingga 200 Mbps (berlaku 90 hari). Bonus: MAXstream, 170+ channel TV, Motion. Berikut deposit Rp500 ribu." },
+      { merek: "Internet + MAXStream TV", nama: "Internet + MAXStream TV 100 Mbps", harga: "Rp 415.000", keterangan: "Kecepatan 100 Mbps, bisa naik hingga 300 Mbps (berlaku 180 hari). Bonus: MAXstream, 170+ channel TV, Motion. Berikut deposit Rp500 ribu." },
+      { merek: "Internet + MAXStream TV", nama: "Internet + MAXStream TV 150 Mbps", harga: "Rp 445.000", keterangan: "Kecepatan 150 Mbps, bisa naik hingga 500 Mbps (berlaku 180 hari). Bonus: MAXstream, 170+ channel TV, Motion. Berikut deposit Rp500 ribu." },
+      { merek: "Internet + MAXStream TV", nama: "Internet + MAXStream TV 200 Mbps", harga: "Rp 470.000", keterangan: "Kecepatan 200 Mbps, bisa naik hingga 500 Mbps (berlaku 180 hari). Bonus: MAXstream, 170+ channel TV, Motion. Berikut deposit Rp500 ribu." },
+      { merek: "Internet + MAXStream TV", nama: "Internet + MAXStream TV 300 Mbps", harga: "Rp 620.000", keterangan: "Kecepatan 300 Mbps, bisa naik hingga 500 Mbps (berlaku 300 hari). Bonus: MAXstream, 170+ channel TV, Motion. Berikut deposit Rp500 ribu." }
     ]
   }
 };
