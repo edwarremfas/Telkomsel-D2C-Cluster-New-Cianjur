@@ -1,14 +1,18 @@
+@font-face{font-family:"GT Proelium";src:url("fonts/GTProelium.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"GT Proelium";src:url("fonts/GTProelium-Italic.woff") format("woff");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Simply Olive";src:url("fonts/SimplyOlive.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
 :root{
   --red:#EC1D25; --red-action:#D0111A; --red-dark:#A90012;
   --navy:#172337; --navy-deep:#101A2A; --gray:#F5F6F8;
   --text:#172337; --muted:#566074; --line:#DCE0E7; --input-border:#778195;
   --on-navy-muted:#C5CCD8; --on-navy-faint:#9AA5B8;
-  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"GT Proelium",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:"Simply Olive",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font-family:var(--font);color:var(--text);background:#fff;line-height:1.6;font-size:1rem;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);color:var(--text);background:#fff;line-height:1.6;font-size:1.1rem;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 ul{list-style:none;padding:0}
 .ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -304,3 +308,6 @@ body.pd-lock{overflow:hidden}
 .vm-wa{display:flex;margin:.8rem .4rem 0}
 .vm-ig{margin-top:.6rem}
 .vm-frame{height:min(680px,calc(100vh - 11rem))}
+
+/* Font judul: GT Proelium. Font isi: Simply Olive (var(--font)). */
+h1,h2,h3,h4,.brand-text b,.brand-text span,.pill,.sim-label,.tagline,.hero h1,.pd-brand,.pd-head h3,.promo-body h3{font-family:var(--font-head)}
