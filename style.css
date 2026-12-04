@@ -462,3 +462,25 @@ body{font-size:1rem;line-height:1.7;font-weight:400}
 @keyframes spark-rise{0%{opacity:0;transform:translateY(24px)}25%{opacity:.9}100%{opacity:0;transform:translateY(-130px)}}
 .event-visual.off .beam,.event-visual.off .lamp,.event-visual.off .crowd-row,.event-visual.off .spark{animation-play-state:paused}
 
+
+/* ===== Mini player musik ===== */
+.mp{position:fixed;left:1.1rem;bottom:1.1rem;z-index:39;font-family:var(--font)}
+.mp-fab{width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(16,26,42,.35)}
+.mp.on .mp-fab{background:var(--red);animation:mp-pulse 2.4s ease-in-out infinite}
+@keyframes mp-pulse{50%{box-shadow:0 0 0 9px rgba(236,29,37,.18),0 6px 20px rgba(16,26,42,.35)}}
+.mp-fab:focus-visible,.mp button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--navy)}
+.mp-panel{position:absolute;left:0;bottom:64px;width:min(290px,calc(100vw - 2.2rem));background:var(--navy);color:#fff;border-radius:16px;padding:1rem;box-shadow:0 14px 40px rgba(16,26,42,.45)}
+.mp-panel[hidden]{display:none}
+.mp-now{display:flex;flex-direction:column;gap:2px;margin-bottom:.7rem}
+.mp-now b{font-size:1rem}
+.mp-now span{font-size:.85rem;color:var(--on-navy-muted)}
+.mp-ctrl{display:flex;align-items:center;justify-content:center;gap:.9rem;margin-bottom:.7rem}
+.mp-ctrl button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.mp-ctrl .mp-big{width:50px;height:50px;background:var(--red)}
+.mp-panel input[type=range]{width:100%;accent-color:var(--red);margin-bottom:.5rem}
+.mp-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14);max-height:170px;overflow:auto}
+.mp-list button{width:100%;display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;text-align:left;background:none;border:0;color:#fff;padding:.55rem .3rem;cursor:pointer;font:inherit;font-size:.9rem;border-radius:8px}
+.mp-list button span{color:var(--on-navy-muted);font-size:.8rem}
+.mp-list button.cur{color:#ff8b90}
+.mp-list button:hover{background:rgba(255,255,255,.08)}
+@media (prefers-reduced-motion:reduce){.mp.on .mp-fab{animation:none}}
