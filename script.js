@@ -163,6 +163,20 @@ vm.innerHTML = `<div class="vm-overlay" data-vclose></div>
   </div>`;
 document.body.appendChild(vm);
 let vmLast = null;
+// Saat dialog terbuka, halaman di belakangnya dinonaktifkan (tidak bisa difokus / dibaca screen reader)
+function setBg(on) {
+  document.querySelectorAll("header.nav, main, footer, .fab, .skip").forEach(e => on ? e.setAttribute("inert", "") : e.removeAttribute("inert"));
+}
+// Tab/Shift+Tab berputar di dalam dialog
+function trapTab(e, box) {
+  if (e.key !== "Tab") return;
+  const f = [...box.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,iframe,[tabindex]:not([tabindex="-1"])')].filter(el => el.getClientRects().length);
+  if (!f.length) { e.preventDefault(); return; }
+  const first = f[0], last = f[f.length - 1], a = document.activeElement;
+  if (!box.contains(a)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+}
 function openVideo(url, trigger) {
   const m = url.match(/instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/);
   const kind = m ? (m[1] === "reels" ? "reel" : m[1]) : "reel";
@@ -173,12 +187,14 @@ function openVideo(url, trigger) {
   vmLast = trigger;
   vm.classList.add("open");
   document.body.classList.add("pd-lock");
+  setBg(true);
   vm.querySelector(".vm-x").focus();
 }
 function closeVideo() {
   vm.classList.remove("open");
   vm.querySelector(".vm-frame").innerHTML = "";
   if (!pd.classList.contains("open")) document.body.classList.remove("pd-lock");
+  setBg(false);
   if (vmLast) vmLast.focus();
 }
 document.querySelectorAll("[data-video]").forEach(a => {
@@ -270,11 +286,13 @@ function openDetail(name, trigger) {
   pdLast = trigger;
   pd.classList.add("open");
   document.body.classList.add("pd-lock");
+  setBg(true);
   pd.querySelector(".pd-x").focus();
 }
 function closeDetail() {
   pd.classList.remove("open");
   document.body.classList.remove("pd-lock");
+  setBg(false);
   if (pdLast) pdLast.focus();
 }
 document.querySelectorAll("[data-detail]").forEach(b => b.addEventListener("click", () => openDetail(b.dataset.detail, b)));
@@ -310,5 +328,14 @@ menu.addEventListener("click", (e) => {
   if (e.target.tagName === "A") {
     menu.classList.remove("open");
     burger.setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (pd.classList.contains("open")) trapTab(e, pd.querySelector(".pd-panel"));
+  else if (vm.classList.contains("open")) trapTab(e, vm.querySelector(".vm-box"));
+  else if (e.key === "Escape" && menu.classList.contains("open")) {
+    menu.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.focus();
   }
 });
