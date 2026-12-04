@@ -274,3 +274,26 @@ body.pd-lock{overflow:hidden}
 .pd-back{margin:0 0 1rem;padding:.5rem .9rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}
 .pd-back:hover{background:var(--gray)}
 .pd-price s{display:block;font-size:.8rem;font-weight:500;color:var(--muted);text-align:right}
+/* Card promo dengan poster */
+.promo.has-img{align-items:stretch;background:linear-gradient(120deg,#A90012 0%,#172337 90%)}
+.promo.has-img::before{display:none}
+.promo.has-img .promo-body{flex:1;align-self:flex-end;padding:1.6rem 1.4rem 1.6rem 1.3rem}
+.promo-img{position:relative;z-index:2;flex:0 0 36%;margin:1.1rem 0 1.1rem 1.1rem;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.promo-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+@media(max-width:620px){.promo.has-img{flex-direction:column-reverse}.promo-img{flex:none;margin:1.1rem 1.1rem 0;max-height:360px}.promo.has-img .promo-body{padding:1.2rem 1.4rem 1.6rem}}
+/* Card & pop-up video */
+.promo.has-video{cursor:pointer}
+.promo.has-video:hover .btn{background:#fff;transform:translateY(-1px)}
+.promo.has-video .btn svg{margin-right:.4rem}
+.vm{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:1rem}
+.vm.open{display:flex}
+.vm-overlay{position:absolute;inset:0;background:rgba(10,16,28,.8)}
+.vm-box{position:relative;width:min(420px,100%);background:#fff;border-radius:18px;padding:.6rem .6rem 1rem;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.vm-x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:2}
+.vm-frame{height:min(720px,calc(100vh - 7rem));border-radius:12px;overflow:hidden;background:var(--gray)}
+.vm-frame iframe{display:block;width:100%;height:100%;border:0}
+.vm-ig{display:block;margin-top:.8rem;text-align:center;font-weight:700;color:var(--red-dark)}
+@media(max-width:480px){.vm-x{top:-12px;right:-6px}}
+.vm-wa{display:flex;margin:.8rem .4rem 0}
+.vm-ig{margin-top:.6rem}
+.vm-frame{height:min(680px,calc(100vh - 11rem))}

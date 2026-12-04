@@ -130,17 +130,62 @@ $("#services").innerHTML = CONFIG.services.map(s => `
   <li><span class="svc-ic">${icon(s.icon, 24)}</span><div><h3>${s.title}</h3><p>${s.text}</p></div></li>`).join("");
 
 // Promo & event (yang featured tampil pertama dan besar)
-const evs = [...CONFIG.events].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const _d = new Date();
+const today0 = _d.getFullYear() + "-" + String(_d.getMonth() + 1).padStart(2, "0") + "-" + String(_d.getDate()).padStart(2, "0");
+const evs = [...(window.PROMO_EVENT || CONFIG.events)]
+  .filter(e => !e.sampai || e.sampai >= today0)
+  .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 $("#events").innerHTML = evs.map(e => `
-  <article class="promo ${e.featured ? "featured" : ""}">
-    <div class="promo-art" aria-hidden="true">${typeof ART[e.art] === "function" ? ART[e.art](640, 400) : ART[e.art]}</div>
+  <article class="promo ${e.featured ? "featured" : ""} ${e.image ? "has-img" : ""} ${e.video ? "has-video" : ""}"${e.video ? ` data-video="${esc(e.video)}" data-wamsg="${esc(e.wa || "Halo kak, saya mau info lebih lanjut tentang " + e.title + ".")}" tabindex="0" role="button" aria-label="Putar video ${esc(e.title)}"` : ""}>
+    ${e.image ? "" : `<div class="promo-art" aria-hidden="true">${typeof ART[e.art] === "function" ? ART[e.art](640, 400) : ART[e.art]}</div>`}
+    ${e.image ? `<a class="promo-img" href="${esc(e.image)}" target="_blank" rel="noopener" aria-label="Lihat gambar ${esc(e.title)}"><img src="${esc(e.image)}" alt="Poster ${esc(e.title)}" loading="lazy"></a>` : ""}
     <div class="promo-body">
       <p class="promo-meta"><span>${e.tag}</span>${e.date}</p>
       <h3>${e.title}</h3>
       <p>${e.text}</p>
-      <a class="btn btn-white btn-sm" data-wa="Halo kak, saya mau info lebih lanjut tentang ${e.title}.">Info lebih lanjut${icon("arrow", 16)}</a>
+      ${e.video
+        ? `<span class="btn btn-white btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Putar video</span>`
+        : `<a class="btn btn-white btn-sm" data-wa="${esc(e.wa || "Halo kak, saya mau info lebih lanjut tentang " + e.title + ".")}">Info lebih lanjut${icon("arrow", 16)}</a>`}
     </div>
   </article>`).join("");
+
+// Pop-up video Instagram (card Promo & Event yang punya "video")
+const vm = document.createElement("div");
+vm.className = "vm";
+vm.innerHTML = `<div class="vm-overlay" data-vclose></div>
+  <div class="vm-box" role="dialog" aria-modal="true" aria-label="Video">
+    <button type="button" class="vm-x" data-vclose aria-label="Tutup video">&times;</button>
+    <div class="vm-frame"></div>
+    <a class="btn btn-red btn-sm vm-wa" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+    <a class="vm-ig" target="_blank" rel="noopener">Buka di Instagram</a>
+  </div>`;
+document.body.appendChild(vm);
+let vmLast = null;
+function openVideo(url, trigger) {
+  const m = url.match(/instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/);
+  const kind = m ? (m[1] === "reels" ? "reel" : m[1]) : "reel";
+  const embed = m ? `https://www.instagram.com/${kind}/${m[2]}/embed/` : url;
+  vm.querySelector(".vm-frame").innerHTML = `<iframe src="${embed}" title="Video Instagram" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+  vm.querySelector(".vm-ig").href = url;
+  vm.querySelector(".vm-wa").href = waLink((trigger && trigger.dataset.wamsg) || "Halo kak, saya mau tanya event dan promo Telkomsel.");
+  vmLast = trigger;
+  vm.classList.add("open");
+  document.body.classList.add("pd-lock");
+  vm.querySelector(".vm-x").focus();
+}
+function closeVideo() {
+  vm.classList.remove("open");
+  vm.querySelector(".vm-frame").innerHTML = "";
+  if (!pd.classList.contains("open")) document.body.classList.remove("pd-lock");
+  if (vmLast) vmLast.focus();
+}
+document.querySelectorAll("[data-video]").forEach(a => {
+  a.addEventListener("click", () => openVideo(a.dataset.video, a));
+  a.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openVideo(a.dataset.video, a); } });
+});
+vm.addEventListener("click", (e) => { if (e.target.closest("[data-vclose]")) closeVideo(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && vm.classList.contains("open")) closeVideo(); });
 
 // Select form
 $("select[name=produk]").innerHTML =
@@ -164,7 +209,6 @@ $("#hours").textContent = CONFIG.hours;
 $("#year").textContent = new Date().getFullYear();
 
 // Panel detail produk (isi dari produk.js)
-const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const tgl = (s) => new Date(s + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 
