@@ -383,3 +383,34 @@ h1,h2,h3,h4,.brand-text b,.brand-text span,.pill,.sim-label,.tagline,.hero h1,.p
   .js-motion .rv{opacity:1;transform:none;transition:none}
   .card:hover,.btn:hover,.promo:hover{transform:none}
 }
+
+/* ===== Tema v2: warna diambil dari logo (merah → oranye → emas) ===== */
+:root{--orange:#FF7A00;--gold:#FFC21A;--warm:#FFF6F0;--grad:linear-gradient(90deg,#EC1D25,#FF7A00 60%,#FFC21A)}
+.tint{background:var(--warm)}
+.card-art{background:linear-gradient(160deg,#FFF1EA,#FFE3D6)}
+.card{border-color:#F1DFD6}
+.card::after{content:"";height:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.card:hover::after{transform:scaleX(1)}
+
+/* Garis aksen di bawah judul seksi */
+.head h2::after,.two-eq h2::after,.about-text h2::after,.contact h2::after{content:"";display:block;width:56px;height:5px;border-radius:5px;background:var(--grad);margin-top:.9rem}
+.artists-head h2::after{content:"";display:block;width:56px;height:5px;border-radius:5px;background:var(--grad);margin-top:.9rem}
+
+/* Hero: ombak putih di dasar, mengikuti lengkung logo */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:64px;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 40c240 28 480 28 720 6s480-22 720 2v16H0z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.hero{background:linear-gradient(105deg,#9C0010 0%,#C70F1B 40%,#EC1D25 75%,#FF5A1F 100%)}
+
+/* Tombol & navbar */
+.menu .menu-cta,.btn-red{background:linear-gradient(135deg,#E0141C,#F2441B)}
+.menu .menu-cta:hover,.btn-red:hover{background:linear-gradient(135deg,#A90012,#D0111A)}
+.menu a:not(.menu-cta):hover{border-color:var(--orange)}
+.fab{color:var(--red);box-shadow:0 8px 24px rgba(236,29,37,.35)}
+
+/* Blok artis & kontak: biru tua dengan cahaya hangat */
+.artists-band,.contact{background:radial-gradient(700px 360px at 85% 0%,rgba(236,29,37,.28),transparent 70%),var(--navy)}
+.artist{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.promo{box-shadow:0 10px 26px rgba(16,26,42,.18)}
+.svc-ic{background:linear-gradient(135deg,#FFE3D6,#FFD0C2)}
+.link{color:var(--red-action)}
+.foot{background:linear-gradient(180deg,#101A2A,#0B1220)}
+.foot-bottom{border-top-color:#26324A}
