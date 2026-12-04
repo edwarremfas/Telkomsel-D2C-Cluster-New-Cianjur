@@ -71,25 +71,26 @@ window.PRODUK = {
   },
   "Telkomsel Orbit": {
     diperbarui: "2026-12-04",
-    gambar: "assets/promo/orbit.jpg",
+    tanpaHarga: true,                 // sembunyikan harga, hanya tampil nama
+    judulDaftar: "Pilihan Orbit",
     ringkasan: "Internet rumah lebih fleksibel. Koneksi stabil, aktivitas makin lancar.",
     paket: [
-      { nama: "Modem HKM Orbit X1 B100", harga: "Rp 395.000", keterangan: "" },
-      { nama: "Modem HKM Orbit Pro", harga: "Rp 1.059.000", keterangan: "" },
-      { nama: "Modem 4G Pro 3 Orbit Max H1", harga: "Rp 2.350.000", keterangan: "" },
-      { nama: "Modem HKM Orbit Star Lite", harga: "Rp 579.000", keterangan: "" },
-      { nama: "Modem HKM Orbit Star 2", harga: "Rp 679.000", keterangan: "" },
-      { nama: "Modem HKM Orbit Star G1", harga: "Rp 409.000", keterangan: "" },
-      { nama: "Modem HKM Orbit Star H1", harga: "Rp 539.000", keterangan: "" },
-      { nama: "Modem HKM Orbit Star H2", harga: "Rp 549.000", keterangan: "" },
-      { nama: "Modem HKM Orbit Star H3", harga: "Rp 419.000", keterangan: "" },
-      { nama: "Modem HKM Orbit G1 5G", harga: "Rp 2.090.000", keterangan: "" },
-      { nama: "Modem HKM Orbit Pro G1", harga: "Rp 899.000", keterangan: "" },
-      { nama: "Modem HKM Orbit MiFi H1", harga: "Rp 649.000", keterangan: "" },
-      { nama: "Modem HKM Orbit MiFi H2", harga: "Rp 669.000", keterangan: "" },
-      { nama: "Modem HKM Orbit MiFi N1", harga: "Rp 539.000", keterangan: "" },
-      { nama: "Modem HKM Orbit MiFi N2", harga: "Rp 590.000", keterangan: "" },
-      { nama: "Modem HKM Orbit MiFi N3", harga: "Rp 609.000", keterangan: "" }
+      { nama: "Modem HKM Orbit X1 B100", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit Pro", harga: "", keterangan: "" },
+      { nama: "Modem 4G Pro 3 Orbit Max H1", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit Star Lite", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit Star 2", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit Star G1", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit Star H1", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit Star H2", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit Star H3", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit G1 5G", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit Pro G1", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit MiFi H1", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit MiFi H2", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit MiFi N1", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit MiFi N2", harga: "", keterangan: "" },
+      { nama: "Modem HKM Orbit MiFi N3", harga: "", keterangan: "" }
     ]
   },
   "Internet Rumah": {

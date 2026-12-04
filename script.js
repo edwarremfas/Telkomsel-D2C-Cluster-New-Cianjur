@@ -21,11 +21,12 @@ const CONFIG = {
 
   // Foto artis/band. Isi name dengan nama artis (boleh dikosongkan, caption otomatis hilang).
   artists: [
-    { img: "assets/artists/artis-1.jpg",      name: "", alt: "Band empat personel berlatar oranye" },
-    { img: "assets/artists/payung-teduh.jpg", name: "", alt: "Payung Teduh" },
-    { img: "assets/artists/artis-2.jpg",      name: "", alt: "Band tiga personel" },
-    { img: "assets/artists/artis-3.jpg",      name: "", alt: "Duo musisi pria dan wanita" },
-    { img: "assets/artists/artis-4.jpg",      name: "", alt: "Band dengan vokalis wanita" }
+    { img: "assets/artists/artis-1.jpg", name: "", alt: "Band empat personel berpakaian hitam" },
+    { img: "assets/artists/artis-2.jpg", name: "", alt: "Penyanyi wanita memegang mikrofon" },
+    { img: "assets/artists/artis-3.jpg", name: "", alt: "Duo musisi pria berkacamata" },
+    { img: "assets/artists/artis-4.jpg", name: "", alt: "Trio musisi dua pria dan satu wanita" },
+    { img: "assets/artists/artis-5.jpg", name: "", alt: "Duo musisi pria dan wanita berkacamata hitam" },
+    { img: "assets/artists/artis-6.jpg", name: "", alt: "Vokalis bermain gitar di atas panggung" }
   ],
 
   // icon: wifi | sim | megaphone | users | school
@@ -256,10 +257,10 @@ function detailBody(data, label) {
   aktif.forEach(x => { const m = x.merek || ""; let g = groups.find(k => k.m === m); if (!g) { g = { m, items: [] }; groups.push(g); } g.items.push(x); });
   return (data.gambar ? `<img class="pd-img" src="${esc(data.gambar)}" alt="Poster promo ${esc(label)}" loading="lazy">` : "") +
     (data.ringkasan ? `<p class="pd-sum">${esc(data.ringkasan)}</p>` : "") +
-    `<h4>Promo &amp; paket minggu ini</h4>` +
+    `<h4>${esc(data.judulDaftar || "Promo & paket minggu ini")}</h4>` +
     (aktif.length ? groups.map(g => (g.m && groups.length > 1 ? `<h5 class="pd-brand">${esc(g.m)}</h5>` : "") + g.items.map(x => `
       <div class="pd-item">
-        <div class="pd-row"><b>${esc(x.nama)}</b><span class="pd-price">${x.hargaCoret ? `<s>${esc(x.hargaCoret)}</s> ` : ""}${x.harga ? esc(x.harga) : "<em>Tanya harga</em>"}</span></div>
+        <div class="pd-row"><b>${esc(x.nama)}</b>${data.tanpaHarga ? "" : `<span class="pd-price">${x.hargaCoret ? `<s>${esc(x.hargaCoret)}</s> ` : ""}${x.harga ? esc(x.harga) : "<em>Tanya harga</em>"}</span>`}</div>
         ${x.keterangan ? `<p>${esc(x.keterangan)}</p>` : ""}
         ${x.sampai ? `<small>Berlaku sampai ${tgl(x.sampai)}</small>` : ""}
         <a class="btn btn-red btn-sm" data-wa="Halo kak, saya mau pesan ${esc(x.nama)} (${esc(label)}).">Pesan via WhatsApp</a>
