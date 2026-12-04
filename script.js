@@ -106,6 +106,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const waLink = (msg) => `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(msg)}`;
 
 // Visual section support event
+// Latar hero: panggung + penonton
+$("#heroArt").innerHTML = stage(1600, 800, 820, "#4A0008");
 $("#eventArt").innerHTML = stage(800, 640, 60, "#0B1220") ;
 
 // Foto artis
@@ -176,28 +178,51 @@ pd.innerHTML = `<div class="pd-overlay" data-close></div>
 document.body.appendChild(pd);
 let pdLast = null;
 
-function openDetail(name, trigger) {
-  const data = (window.PRODUK || {})[name] || {};
+function detailBody(data, label) {
   const today = todayStr();
   const aktif = (data.paket || []).filter(x => (!x.mulai || x.mulai <= today) && (!x.sampai || x.sampai >= today));
   const groups = [];
   aktif.forEach(x => { const m = x.merek || ""; let g = groups.find(k => k.m === m); if (!g) { g = { m, items: [] }; groups.push(g); } g.items.push(x); });
-  $("#pdTitle").textContent = name;
-  $("#pdBody").innerHTML =
-    (data.gambar ? `<img class="pd-img" src="${esc(data.gambar)}" alt="Poster promo ${esc(name)}" loading="lazy">` : "") +
+  return (data.gambar ? `<img class="pd-img" src="${esc(data.gambar)}" alt="Poster promo ${esc(label)}" loading="lazy">` : "") +
     (data.ringkasan ? `<p class="pd-sum">${esc(data.ringkasan)}</p>` : "") +
     `<h4>Promo &amp; paket minggu ini</h4>` +
     (aktif.length ? groups.map(g => (g.m && groups.length > 1 ? `<h5 class="pd-brand">${esc(g.m)}</h5>` : "") + g.items.map(x => `
       <div class="pd-item">
-        <div class="pd-row"><b>${esc(x.nama)}</b><span class="pd-price">${x.harga ? esc(x.harga) : "<em>Tanya harga</em>"}</span></div>
+        <div class="pd-row"><b>${esc(x.nama)}</b><span class="pd-price">${x.hargaCoret ? `<s>${esc(x.hargaCoret)}</s> ` : ""}${x.harga ? esc(x.harga) : "<em>Tanya harga</em>"}</span></div>
         ${x.keterangan ? `<p>${esc(x.keterangan)}</p>` : ""}
         ${x.sampai ? `<small>Berlaku sampai ${tgl(x.sampai)}</small>` : ""}
-        <a class="btn btn-red btn-sm" data-wa="Halo kak, saya mau pesan ${esc(x.nama)} (${esc(name)}).">Pesan via WhatsApp</a>
+        <a class="btn btn-red btn-sm" data-wa="Halo kak, saya mau pesan ${esc(x.nama)} (${esc(label)}).">Pesan via WhatsApp</a>
       </div>`).join("")).join("") : `<p class="pd-empty">Info promo minggu ini segera hadir. Tanyakan langsung lewat WhatsApp ya.</p>`) +
     ((data.syarat && data.syarat.length) ? `<h4>Syarat</h4><ul class="pd-terms">${data.syarat.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
     (data.diperbarui ? `<p class="pd-upd">Diperbarui ${tgl(data.diperbarui)}</p>` : "") +
-    `<a class="btn btn-red pd-cta" data-wa="Halo kak, saya mau tanya ${esc(name)}.">Tanya via WhatsApp</a>`;
+    `<a class="btn btn-red pd-cta" data-wa="Halo kak, saya mau tanya ${esc(label)}.">Tanya via WhatsApp</a>`;
+}
+function bindWa() {
   pd.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+}
+function showChoices(name, data) {
+  $("#pdTitle").textContent = name;
+  $("#pdBody").innerHTML =
+    (data.ringkasan ? `<p class="pd-sum">${esc(data.ringkasan)}</p>` : "") +
+    `<h4>${esc(data.judulPilihan || "Pilih kartu")}</h4>
+     <div class="pd-choices">${data.pilihan.map((c, i) => `<button type="button" class="pd-choice" style="background:${esc(c.warna || "#fff")}" data-pilih="${i}" aria-label="${esc(c.nama)}">${c.logo ? `<img src="${esc(c.logo)}" alt="${esc(c.nama)}">` : `<span>${esc(c.nama)}</span>`}</button>`).join("")}</div>
+     <a class="btn btn-red pd-cta" data-wa="Halo kak, saya mau tanya ${esc(name)}.">Tanya via WhatsApp</a>`;
+  bindWa();
+  pd.querySelectorAll("[data-pilih]").forEach(b => b.addEventListener("click", () => showSub(name, data, +b.dataset.pilih)));
+}
+function showSub(name, data, i) {
+  const c = data.pilihan[i];
+  const label = name + " " + c.nama;
+  $("#pdTitle").textContent = label;
+  $("#pdBody").innerHTML = `<button type="button" class="pd-back" data-back>&larr; Kembali</button>` + detailBody(c, label);
+  bindWa();
+  pd.querySelector("[data-back]").addEventListener("click", () => { showChoices(name, data); pd.querySelector(".pd-panel").scrollTop = 0; });
+  pd.querySelector(".pd-panel").scrollTop = 0;
+}
+function openDetail(name, trigger) {
+  const data = (window.PRODUK || {})[name] || {};
+  if (data.pilihan && data.pilihan.length) showChoices(name, data);
+  else { $("#pdTitle").textContent = name; $("#pdBody").innerHTML = detailBody(data, name); bindWa(); }
   pdLast = trigger;
   pd.classList.add("open");
   document.body.classList.add("pd-lock");

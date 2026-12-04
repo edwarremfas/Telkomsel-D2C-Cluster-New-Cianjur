@@ -8,6 +8,7 @@
    Tiap paket:
      nama, harga, keterangan  -> teks yang tampil
      merek (opsional)         -> mengelompokkan paket di panel (mis. Simpati, by.U)
+     hargaCoret (opsional)    -> harga lama yang dicoret
      harga kosong             -> tampil "Tanya harga"
      mulai, sampai            -> tanggal berlaku "YYYY-MM-DD" (boleh dikosongkan)
    Paket yang tanggal "sampai"-nya sudah lewat otomatis disembunyikan.
@@ -34,10 +35,42 @@ window.PRODUK = {
   "Paket Data Internet": {
     diperbarui: "2026-12-04",
     ringkasan: "Pilihan kuota harian dan bulanan untuk streaming, belajar, dan bekerja.",
-    paket: [
-      { nama: "Contoh Paket Data A", harga: "Rp XX.000", keterangan: "Isi kuota dan masa aktif di sini.", mulai: "2026-12-01", sampai: "2026-12-31" }
-    ],
-    syarat: ["Harga dan kuota mengikuti program Telkomsel yang berlaku."]
+    judulPilihan: "Pilih kartu",
+    // Dua tombol logo. Isi paket tiap kartu di bawah (kosong = tampil "segera hadir").
+    pilihan: [
+      { nama: "Simpati", logo: "assets/logo/simpati.jpg", warna: "#FF0020", diperbarui: "2026-12-04",
+        gambar: "assets/promo/paket-data-simpati.jpg",
+        ringkasan: "Promo internet hemat, pilih kuota sesuai kebutuhan.",
+        paket: [
+        { nama: "ShopeePay Hot Promo 7 GB", harga: "Rp 32.000", keterangan: "Masa aktif 7 hari." },
+        { nama: "Super Seru Flash Sale 65 GB", harga: "Rp 100.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Super Seru Flash Sale 100 GB", harga: "Rp 125.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Super Seru Promo 80 GB", harga: "Rp 130.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Super Seru Promo 100 GB", harga: "Rp 160.000", hargaCoret: "Rp 165.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Super Seru Promo 140 GB", harga: "Rp 190.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Super Seru Promo 250 GB", harga: "Rp 260.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Super Seru Promo 750 GB", harga: "Rp 450.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Super Seru Combo 31 GB", harga: "Rp 90.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Super Seru Internet 36 GB", harga: "Rp 95.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Super Seru Internet 33 GB", harga: "Rp 90.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Super Seru Internet 7 GB", harga: "Rp 20.000", keterangan: "Masa aktif 5 hari." },
+        { nama: "Super Seru Promo 7 GB", harga: "Rp 22.000", keterangan: "Masa aktif 7 hari." }
+        ],
+        syarat: ["Syarat dan ketentuan mengikuti aplikasi MyTelkomsel."] },
+      { nama: "by.U", logo: "assets/logo/byu.jpg", warna: "#01C4F4", diperbarui: "2026-12-04",
+        gambar: "assets/promo/paket-data-byu.jpg",
+        ringkasan: "Internet sesuai gaya kamu: bebas pilih paketnya, bebas beraktivitas.",
+        paket: [
+        { nama: "Paling Untung 7 GB", harga: "Rp 15.000", keterangan: "Masa aktif 7 hari." },
+        { nama: "Paling Untung 8 GB", harga: "Rp 15.000", keterangan: "Masa aktif 5 hari." },
+        { nama: "Paling Untung 12 GB", harga: "Rp 12.000", keterangan: "Masa aktif 2 hari." },
+        { nama: "Google One Lite 7 GB", harga: "Rp 45.000", keterangan: "Masa aktif 30 hari." },
+        { nama: "Paling Untung 17 GB", harga: "Rp 50.000", keterangan: "Masa aktif 28 hari." },
+        { nama: "Paling Untung 12 GB", harga: "Rp 50.000", keterangan: "Masa aktif 30 hari." },
+        { nama: "Paling Untung 13 GB", harga: "Rp 20.000", keterangan: "Masa aktif 5 hari." }
+        ],
+        syarat: ["Harga dan kuota mengikuti program Telkomsel yang berlaku."] }
+    ]
   },
   "Telkomsel Orbit": {
     diperbarui: "2026-12-04",
