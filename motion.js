@@ -1,6 +1,6 @@
 /* Gerak ringan: reveal saat scroll, bayangan navbar, jeda animasi hero saat tak terlihat. */
 (function () {
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = false; // animasi sengaja dibuat sama di HP dan desktop
   var nav = document.querySelector(".nav");
   var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
   onScroll();
