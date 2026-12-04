@@ -13,6 +13,11 @@
     hero.classList.toggle("off", !e[0].isIntersecting);
   }).observe(hero);
 
+  var ev = document.querySelector(".event-visual");
+  if (ev) new IntersectionObserver(function (e) {
+    ev.classList.toggle("off", !e[0].isIntersecting);
+  }).observe(ev);
+
   if (reduce) return;
   var groups = ["#products .card", "#services li", "#artists .artist", "#events .promo", ".team figure", ".form"];
   var els = [];

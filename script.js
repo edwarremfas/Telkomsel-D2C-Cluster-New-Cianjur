@@ -28,12 +28,13 @@ const CONFIG = {
     { img: "assets/artists/artis-4.jpg",      name: "", alt: "Band dengan vokalis wanita" }
   ],
 
-  // icon: wifi | sim | megaphone | users
+  // icon: wifi | sim | megaphone | users | school
   services: [
     { icon: "wifi",      title: "Dukungan konektivitas internet event", text: "Diskusikan kebutuhan koneksi untuk acaramu bersama tim kami." },
     { icon: "sim",       title: "Kebutuhan kartu perdana dan paket data", text: "Penyediaan kartu perdana dan paket data untuk panitia atau peserta." },
     { icon: "megaphone", title: "Dukungan kegiatan promosi dan aktivasi", text: "Bantuan untuk kegiatan promosi dan aktivasi produk di lokasi acara." },
-    { icon: "users",     title: "Solusi komunikasi untuk kegiatan dan acara", text: "Masukan kebutuhan komunikasi sesuai skala dan jenis kegiatan." }
+    { icon: "users",     title: "Solusi komunikasi untuk kegiatan dan acara", text: "Masukan kebutuhan komunikasi sesuai skala dan jenis kegiatan." },
+    { icon: "school",    title: "Gandeng kami sebagai vendor acara di sekolahmu", text: "Lebih murah dari vendor pada umumnya, <mark class=\"hl\">tapi gak murahan.</mark>" }
   ],
 
   // art: promo | stage | collab. featured: true tampil besar. Ganti dengan promo & event asli.
@@ -48,11 +49,11 @@ const CONFIG = {
 const rng = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const icon = (n, s = 24) => `<svg class="ic" width="${s}" height="${s}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 
-function crowd(w, h, fill) {
+function crowd(w, h, fill, live) {
   const r = rng(11); let out = "";
   for (let row = 2; row >= 0; row--) {
     const baseY = h - row * 38, op = row === 0 ? 0.92 : row === 1 ? 0.7 : 0.5;
-    out += `<g fill="${fill}" stroke="${fill}" opacity="${op}">`;
+    out += `<g${live ? ` class="crowd-row cr${row}"` : ""} fill="${fill}" stroke="${fill}" opacity="${op}">`;
     for (let x = -20; x < w + 40; x += 44 + r() * 20) {
       const cx = x + r() * 18, hr = 11 + r() * 4, hy = baseY - 68 - r() * 24;
       out += `<circle cx="${cx.toFixed(0)}" cy="${hy.toFixed(0)}" r="${hr.toFixed(1)}" stroke="none"/>`;
@@ -67,13 +68,14 @@ function crowd(w, h, fill) {
   return out;
 }
 
-function stage(w, h, x0, crowdFill) {
+function stage(w, h, x0, crowdFill, live) {
   const ty = h * 0.13, by = ty + h * 0.075, line = 'stroke="#fff" stroke-opacity=".28" stroke-width="3" fill="none"';
   let s = `<defs><linearGradient id="beam${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
   const xs = [0.12, 0.3, 0.5, 0.7, 0.88].map(f => x0 + (w - x0) * f);
   xs.forEach((x, i) => {
     const lean = (i - 2) * 70;
-    s += `<polygon fill="url(#beam${w})" opacity="${i % 2 ? .55 : .8}" points="${x-7},${by} ${x+7},${by} ${x+lean+120},${h} ${x+lean-120},${h}"/>`;
+    const poly = `<polygon fill="url(#beam${w})" opacity="${i % 2 ? .55 : .8}" points="${x-7},${by} ${x+7},${by} ${x+lean+120},${h} ${x+lean-120},${h}"/>`;
+    s += live ? `<g class="beam b${i % 3}" style="transform-origin:${x}px ${by}px;animation-delay:-${(i * 1.3).toFixed(1)}s">${poly}</g>` : poly;
   });
   s += `<path ${line} d="M${x0} ${ty}H${w}M${x0} ${by}H${w}"/>`;
   let z = `M${x0} ${ty}`;
@@ -84,8 +86,16 @@ function stage(w, h, x0, crowdFill) {
   let t = `M${tx} ${ty}`;
   for (let y = ty; y < h * 0.75; y += 56) t += `L${tx+44} ${y+28}L${tx} ${y+56}`;
   s += `<path ${line} d="${t}"/>`;
-  xs.forEach(x => { s += `<circle cx="${x}" cy="${by+6}" r="9" fill="#fff" opacity=".9"/>`; });
-  return s + crowd(w, h, crowdFill);
+  xs.forEach((x, i) => { s += `<circle${live ? ` class="lamp" style="animation-delay:-${(i * 0.6).toFixed(1)}s;transform-origin:${x}px ${by+6}px"` : ""} cx="${x}" cy="${by+6}" r="9" fill="#fff" opacity=".9"/>`; });
+  if (live) {
+    // percikan cahaya naik pelan dari penonton
+    const r = rng(7);
+    for (let i = 0; i < 14; i++) {
+      const px = x0 + r() * (w - x0), py = h * (0.45 + r() * 0.3);
+      s += `<circle class="spark" cx="${px.toFixed(0)}" cy="${py.toFixed(0)}" r="${(2 + r() * 2.5).toFixed(1)}" fill="${i % 2 ? "#FFD43B" : "#fff"}" style="animation-delay:-${(r() * 6).toFixed(1)}s;animation-duration:${(4 + r() * 3).toFixed(1)}s"/>`;
+    }
+  }
+  return s + crowd(w, h, crowdFill, live);
 }
 
 const GRAD = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
@@ -108,7 +118,7 @@ const waLink = (msg) => `https://wa.me/${CONFIG.waNumber}?text=${encodeURICompon
 // Visual section support event
 // Latar hero: panggung + penonton
 $("#heroArt").innerHTML = stage(1600, 800, 820, "#4A0008");
-$("#eventArt").innerHTML = stage(800, 640, 60, "#0B1220") ;
+$("#eventArt").innerHTML = `<defs>${GRAD("gEv","#172337","#7A0A16")}</defs><rect width="800" height="640" fill="url(#gEv)"/>` + stage(800, 640, 60, "#0B1220", true);
 
 // Foto artis
 $("#artists").innerHTML = CONFIG.artists.map(a => `

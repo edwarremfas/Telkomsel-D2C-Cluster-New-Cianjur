@@ -450,3 +450,23 @@ body{font-size:1rem;line-height:1.7;font-weight:400}
   .t5 img{object-position:50% 78%}
 }
 @media(prefers-reduced-motion:reduce){.team img{transition:none}.team figure:hover img{transform:none}}
+
+
+/* ===== Support Event: panggung hidup + highlight ===== */
+.hl{color:var(--navy);background:linear-gradient(transparent 10%,#FFD43B 10%,#FFD43B 94%,transparent 94%);padding:.05em .4em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:800}
+.claim{margin:.9rem 0 1.1rem;font-style:italic;font-weight:700;font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.5;font-family:var(--font-head)}
+.svc p .hl{font-style:normal;color:var(--navy)}
+.beam{animation:beam-sway 5s ease-in-out infinite alternate}
+.beam.b1{animation-duration:6.5s}
+.beam.b2{animation-duration:4.2s;animation-direction:alternate-reverse}
+@keyframes beam-sway{from{transform:rotate(-7deg);opacity:.55}to{transform:rotate(7deg);opacity:1}}
+.lamp{animation:lamp-pulse 1.6s ease-in-out infinite}
+@keyframes lamp-pulse{50%{transform:scale(1.35);opacity:.55}}
+.crowd-row{animation:crowd-bob 1.4s ease-in-out infinite}
+.crowd-row.cr1{animation-duration:1.8s;animation-delay:-.5s}
+.crowd-row.cr2{animation-duration:2.2s;animation-delay:-1s}
+@keyframes crowd-bob{50%{transform:translateY(-9px)}}
+.spark{opacity:0;animation:spark-rise 5s ease-in infinite}
+@keyframes spark-rise{0%{opacity:0;transform:translateY(24px)}25%{opacity:.9}100%{opacity:0;transform:translateY(-130px)}}
+.event-visual.off .beam,.event-visual.off .lamp,.event-visual.off .crowd-row,.event-visual.off .spark{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.beam,.lamp,.crowd-row,.spark{animation:none!important}.spark{opacity:0}}
