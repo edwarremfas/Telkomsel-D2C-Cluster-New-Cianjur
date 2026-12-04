@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://telkomsel-d2c-cluster-new-cianjur.vercel.app/sitemap.xml
