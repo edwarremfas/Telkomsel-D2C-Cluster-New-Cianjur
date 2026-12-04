@@ -137,17 +137,18 @@ const evs = [...(window.PROMO_EVENT || CONFIG.events)]
   .filter(e => !e.sampai || e.sampai >= today0)
   .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 $("#events").innerHTML = evs.map(e => `
-  <article class="promo ${e.featured ? "featured" : ""} ${e.image ? "has-img" : ""} ${e.video ? "has-video" : ""}"${e.video ? ` data-video="${esc(e.video)}" data-wamsg="${esc(e.wa || "Halo kak, saya mau info lebih lanjut tentang " + e.title + ".")}" tabindex="0" role="button" aria-label="Putar video ${esc(e.title)}"` : ""}>
-    ${e.image ? "" : `<div class="promo-art" aria-hidden="true">${typeof ART[e.art] === "function" ? ART[e.art](640, 400) : ART[e.art]}</div>`}
+  <article class="promo ${e.featured ? "featured" : ""} ${e.image ? "has-img" : ""} ${e.video ? "has-video" : ""} ${e.thumb ? "has-thumb" : ""}"${e.video ? ` data-video="${esc(e.video)}" data-wamsg="${esc(e.wa || "Halo kak, saya mau info lebih lanjut tentang " + e.title + ".")}" tabindex="0" role="button" aria-label="Putar video ${esc(e.title)}"` : ""}>
+    ${e.thumb ? `<img class="promo-thumb" src="${esc(e.thumb)}" alt="${esc(e.title)}" loading="lazy"><span class="thumb-play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>` : ""}
+    ${e.image || e.thumb ? "" : `<div class="promo-art" aria-hidden="true">${typeof ART[e.art] === "function" ? ART[e.art](640, 400) : ART[e.art]}</div>`}
     ${e.image ? `<a class="promo-img" href="${esc(e.image)}" target="_blank" rel="noopener" aria-label="Lihat gambar ${esc(e.title)}"><img src="${esc(e.image)}" alt="Poster ${esc(e.title)}" loading="lazy"></a>` : ""}
-    <div class="promo-body">
+    ${e.thumb ? "" : `<div class="promo-body">
       <p class="promo-meta"><span>${e.tag}</span>${e.date}</p>
       <h3>${e.title}</h3>
       <p>${e.text}</p>
       ${e.video
         ? `<span class="btn btn-white btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Putar video</span>`
         : `<a class="btn btn-white btn-sm" data-wa="${esc(e.wa || "Halo kak, saya mau info lebih lanjut tentang " + e.title + ".")}">Info lebih lanjut${icon("arrow", 16)}</a>`}
-    </div>
+    </div>`}
   </article>`).join("");
 
 // Pop-up video Instagram (card Promo & Event yang punya "video")
