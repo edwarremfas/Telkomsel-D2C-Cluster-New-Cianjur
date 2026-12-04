@@ -14,3 +14,7 @@ Buka `script.js`, edit bagian `CONFIG` paling atas:
 2. Buka vercel.com → Add New → Project → pilih repo tersebut.
 3. Framework Preset: **Other**. Build Command & Output Directory dikosongkan. Klik Deploy.
 4. Setiap push ke GitHub otomatis ter-deploy ulang.
+
+## Logo & gerak
+- Logo: `assets/logo/logo-d2c-160.webp` (+360 untuk layar retina), favicon `favicon.png`.
+- Animasi ada di bagian bawah `style.css` dan `motion.js`. Semua mati otomatis kalau perangkat memakai "kurangi gerakan".

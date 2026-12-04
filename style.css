@@ -315,3 +315,71 @@ body.pd-lock{overflow:hidden}
 h1,h2,h3,h4,.brand-text b,.brand-text span,.pill,.sim-label,.tagline,.hero h1,.pd-brand,.pd-head h3,.promo-body h3{font-family:var(--font-head)}
 
 .form label>span:first-child{display:block}
+
+
+/* ===== Logo D2C New Cianjur ===== */
+.logo{display:block;width:54px;height:54px;flex:none;object-fit:contain;transition:transform .35s var(--ease)}
+.brand:hover .logo{transform:rotate(-8deg) scale(1.06)}
+.brand-foot .logo{width:60px;height:60px;background:#fff;border-radius:50%;padding:2px}
+.nav{transition:box-shadow .25s}
+.nav.scrolled{box-shadow:0 6px 20px rgba(16,26,42,.10)}
+.nav-in{padding-top:.55rem;padding-bottom:.55rem}
+
+/* ===== Gerak ringan (hanya transform & opacity) ===== */
+/* Cahaya latar hero bergeser pelan */
+.hero::before{content:"";position:absolute;z-index:0;left:-20%;top:-40%;width:70%;height:180%;background:radial-gradient(closest-side,rgba(255,196,60,.30),rgba(255,196,60,0) 70%);animation:glow 14s ease-in-out infinite alternate;pointer-events:none;will-change:transform}
+.hero-art{z-index:0}
+.hero-in{z-index:1}
+@keyframes glow{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(55%,8%,0) scale(1.15)}}
+
+/* Urutan masuk hero: sekali saat load */
+.hero-text>*{animation:rise .7s var(--ease) both}
+.hero-text>:nth-child(1){animation-delay:.05s}
+.hero-text>:nth-child(2){animation-delay:.15s}
+.hero-text>:nth-child(3){animation-delay:.27s}
+.hero-text>:nth-child(4){animation-delay:.36s}
+.hero-text>:nth-child(5){animation-delay:.44s}
+.hero-text>:nth-child(6){animation-delay:.52s}
+@keyframes rise{from{opacity:0;transform:translate3d(0,18px,0)}}
+
+/* Kartu SIM mengambang + sinyal berdenyut */
+.sim-card{animation:sim-in .9s var(--ease) both,sim-float 6s ease-in-out .9s infinite}
+@keyframes sim-float{50%{transform:perspective(900px) rotateY(-14deg) rotateX(4deg) rotate(6deg) translateY(-12px)}}
+.ring-front,.ring-back{animation:ring 3.2s ease-in-out infinite}
+.ring-back{animation-delay:.4s}
+@keyframes ring{50%{transform:translate(-50%,-50%) rotate(-14deg) scale(1.06)}}
+.sim-bars b{transform-origin:bottom;animation:bar 1.8s ease-in-out infinite}
+.sim-bars b:nth-child(2){animation-delay:.15s}.sim-bars b:nth-child(3){animation-delay:.3s}.sim-bars b:nth-child(4){animation-delay:.45s}
+@keyframes bar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+
+/* Hemat baterai: animasi berhenti saat hero tidak terlihat */
+.hero.off::before,.hero.off .sim-card,.hero.off .ring,.hero.off .sim-bars b{animation-play-state:paused}
+
+/* Muncul saat di-scroll (dipasang oleh motion.js) */
+.js-motion .rv{opacity:0;transform:translate3d(0,16px,0);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.js-motion .rv.in{opacity:1;transform:none}
+
+/* Hover & tekan */
+.card{transition:border-color .2s,transform .25s var(--ease),box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(16,26,42,.12)}
+.card-art svg{transition:transform .5s var(--ease)}
+.card:hover .card-art svg{transform:scale(1.06)}
+.btn{transition:background .15s,color .15s,border-color .15s,transform .15s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.artist img{transition:transform .5s var(--ease)}
+.artist:hover img{transform:scale(1.07)}
+.svc-ic{transition:transform .3s var(--ease),background .2s}
+.svc li:hover .svc-ic{transform:scale(1.12) rotate(-6deg);background:#FBCDD1}
+.promo{transition:transform .25s var(--ease),box-shadow .25s}
+.promo:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(16,26,42,.22)}
+
+/* Tombol WhatsApp: gelombang halus */
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);opacity:0;animation:pulse 2.8s ease-out 2s infinite;pointer-events:none}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.6);opacity:0}}
+
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero-text>*,.sim-card,.ring,.sim-bars b,.fab::after{animation:none!important}
+  .js-motion .rv{opacity:1;transform:none;transition:none}
+  .card:hover,.btn:hover,.promo:hover{transform:none}
+}
