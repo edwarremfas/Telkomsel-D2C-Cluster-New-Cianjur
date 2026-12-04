@@ -14,7 +14,7 @@
   }).observe(hero);
 
   if (reduce) return;
-  var groups = ["#products .card", "#services li", "#artists .artist", "#events .promo", ".about-photo", ".form"];
+  var groups = ["#products .card", "#services li", "#artists .artist", "#events .promo", ".team figure", ".form"];
   var els = [];
   groups.forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (el, i) {
