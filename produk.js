@@ -29,8 +29,7 @@ window.PRODUK = {
       { merek: "by.U",    nama: "by.U 3GB / 30 hari",     harga: "", keterangan: "Kuota 3GB, masa berlaku 30 hari." },
       { merek: "by.U",    nama: "by.U 5GB / 14 hari + Unlimited 30 hari", harga: "", keterangan: "Kuota 5GB selama 14 hari, plus Unlimited 30 hari." },
       { merek: "Halo",    nama: "Halo Optima 70GB",       harga: "Rp 100.000", keterangan: "Kuota 70GB." }
-    ],
-    syarat: ["Harga sudah termasuk PPN.", "Registrasi memakai data diri yang sah.", "Ketersediaan mengikuti stok di lokasi."]
+    ]
   },
   "Paket Data Internet": {
     diperbarui: "2026-12-04",
@@ -55,8 +54,7 @@ window.PRODUK = {
         { nama: "Super Seru Internet 33 GB", harga: "Rp 90.000", keterangan: "Masa aktif 28 hari." },
         { nama: "Super Seru Internet 7 GB", harga: "Rp 20.000", keterangan: "Masa aktif 5 hari." },
         { nama: "Super Seru Promo 7 GB", harga: "Rp 22.000", keterangan: "Masa aktif 7 hari." }
-        ],
-        syarat: ["Syarat dan ketentuan mengikuti aplikasi MyTelkomsel."] },
+        ] },
       { nama: "by.U", logo: "assets/logo/byu.jpg", warna: "#01C4F4", diperbarui: "2026-12-04",
         gambar: "assets/promo/paket-data-byu.jpg",
         ringkasan: "Internet sesuai gaya kamu: bebas pilih paketnya, bebas beraktivitas.",
@@ -68,24 +66,37 @@ window.PRODUK = {
         { nama: "Paling Untung 17 GB", harga: "Rp 50.000", keterangan: "Masa aktif 28 hari." },
         { nama: "Paling Untung 12 GB", harga: "Rp 50.000", keterangan: "Masa aktif 30 hari." },
         { nama: "Paling Untung 13 GB", harga: "Rp 20.000", keterangan: "Masa aktif 5 hari." }
-        ],
-        syarat: ["Harga dan kuota mengikuti program Telkomsel yang berlaku."] }
+        ] }
     ]
   },
   "Telkomsel Orbit": {
     diperbarui: "2026-12-04",
-    ringkasan: "Modem WiFi untuk internet di rumah atau kos tanpa pasang kabel.",
+    gambar: "assets/promo/orbit.jpg",
+    ringkasan: "Internet rumah lebih fleksibel. Koneksi stabil, aktivitas makin lancar.",
     paket: [
-      { nama: "Contoh Paket Orbit", harga: "Rp XX.000", keterangan: "Isi perangkat, kuota, dan masa aktif di sini.", mulai: "2026-12-01", sampai: "2026-12-31" }
-    ],
-    syarat: ["Cek jangkauan sinyal di alamatmu lewat WhatsApp."]
+      { nama: "Modem HKM Orbit X1 B100", harga: "Rp 395.000", keterangan: "" },
+      { nama: "Modem HKM Orbit Pro", harga: "Rp 1.059.000", keterangan: "" },
+      { nama: "Modem 4G Pro 3 Orbit Max H1", harga: "Rp 2.350.000", keterangan: "" },
+      { nama: "Modem HKM Orbit Star Lite", harga: "Rp 579.000", keterangan: "" },
+      { nama: "Modem HKM Orbit Star 2", harga: "Rp 679.000", keterangan: "" },
+      { nama: "Modem HKM Orbit Star G1", harga: "Rp 409.000", keterangan: "" },
+      { nama: "Modem HKM Orbit Star H1", harga: "Rp 539.000", keterangan: "" },
+      { nama: "Modem HKM Orbit Star H2", harga: "Rp 549.000", keterangan: "" },
+      { nama: "Modem HKM Orbit Star H3", harga: "Rp 419.000", keterangan: "" },
+      { nama: "Modem HKM Orbit G1 5G", harga: "Rp 2.090.000", keterangan: "" },
+      { nama: "Modem HKM Orbit Pro G1", harga: "Rp 899.000", keterangan: "" },
+      { nama: "Modem HKM Orbit MiFi H1", harga: "Rp 649.000", keterangan: "" },
+      { nama: "Modem HKM Orbit MiFi H2", harga: "Rp 669.000", keterangan: "" },
+      { nama: "Modem HKM Orbit MiFi N1", harga: "Rp 539.000", keterangan: "" },
+      { nama: "Modem HKM Orbit MiFi N2", harga: "Rp 590.000", keterangan: "" },
+      { nama: "Modem HKM Orbit MiFi N3", harga: "Rp 609.000", keterangan: "" }
+    ]
   },
   "Internet Rumah": {
     diperbarui: "2026-12-04",
     ringkasan: "Internet berlangganan untuk rumah. Cek ketersediaan di alamatmu.",
     paket: [
       { nama: "Contoh Paket Rumah", harga: "Rp XX.000 / bulan", keterangan: "Isi kecepatan dan promo pasang di sini.", mulai: "2026-12-01", sampai: "2026-12-31" }
-    ],
-    syarat: ["Ketersediaan jaringan tergantung alamat pemasangan."]
+    ]
   }
 };

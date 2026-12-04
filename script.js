@@ -193,7 +193,6 @@ function detailBody(data, label) {
         ${x.sampai ? `<small>Berlaku sampai ${tgl(x.sampai)}</small>` : ""}
         <a class="btn btn-red btn-sm" data-wa="Halo kak, saya mau pesan ${esc(x.nama)} (${esc(label)}).">Pesan via WhatsApp</a>
       </div>`).join("")).join("") : `<p class="pd-empty">Info promo minggu ini segera hadir. Tanyakan langsung lewat WhatsApp ya.</p>`) +
-    ((data.syarat && data.syarat.length) ? `<h4>Syarat</h4><ul class="pd-terms">${data.syarat.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
     (data.diperbarui ? `<p class="pd-upd">Diperbarui ${tgl(data.diperbarui)}</p>` : "") +
     `<a class="btn btn-red pd-cta" data-wa="Halo kak, saya mau tanya ${esc(label)}.">Tanya via WhatsApp</a>`;
 }
