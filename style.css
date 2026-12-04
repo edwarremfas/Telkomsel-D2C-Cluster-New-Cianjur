@@ -1,15 +1,13 @@
 @font-face{font-family:"GT Proelium";src:url("fonts/GTProelium.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"GT Proelium";src:url("fonts/GTProelium-Italic.woff") format("woff");font-weight:100 900;font-style:italic;font-display:swap}
-/* Versi DEMO Simply Olive menimpa angka 0-9 dengan watermark "DEMO". Angka dikecualikan (unicode-range) dan memakai font cadangan di bawah. Hapus unicode-range ini kalau sudah punya lisensi penuh. */
-@font-face{font-family:"Simply Olive";src:url("fonts/SimplyOlive.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-002F,U+003A-10FFFF}
-@font-face{font-family:"Simply Olive";src:url("fonts/GTProelium.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0030-0039;size-adjust:78%}
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/PlusJakartaSans.woff") format("woff");font-weight:200 800;font-style:normal;font-display:swap}
 :root{
   --red:#EC1D25; --red-action:#D0111A; --red-dark:#A90012;
   --navy:#172337; --navy-deep:#101A2A; --gray:#F5F6F8;
   --text:#172337; --muted:#566074; --line:#DCE0E7; --input-border:#778195;
   --on-navy-muted:#C5CCD8; --on-navy-faint:#9AA5B8;
   --font-head:"GT Proelium",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font:"Simply Olive","GT Proelium",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0}
@@ -311,7 +309,7 @@ body.pd-lock{overflow:hidden}
 .vm-ig{margin-top:.6rem}
 .vm-frame{height:min(680px,calc(100vh - 11rem))}
 
-/* Font judul: GT Proelium. Font isi: Simply Olive (var(--font)). */
+/* Font judul: GT Proelium. Font isi: Plus Jakarta Sans (var(--font)). */
 h1,h2,h3,h4,.brand-text b,.brand-text span,.pill,.sim-label,.tagline,.hero h1,.pd-brand,.pd-head h3,.promo-body h3{font-family:var(--font-head)}
 
 .form label>span:first-child{display:block}
@@ -414,3 +412,21 @@ h1,h2,h3,h4,.brand-text b,.brand-text span,.pill,.sim-label,.tagline,.hero h1,.p
 .link{color:var(--red-action)}
 .foot{background:linear-gradient(180deg,#101A2A,#0B1220)}
 .foot-bottom{border-top-color:#26324A}
+
+
+/* ===== Font isi: Plus Jakarta Sans ===== */
+body{font-size:1rem;line-height:1.7;font-weight:400}
+.lead,.desc,.prose p,.card-body p,.svc p,.note,.promo-body p{line-height:1.7}
+.prose .big{font-size:1.2rem;font-weight:500;line-height:1.6}
+.btn,.menu a,.pd-back,.form label,.promo-meta,.pill,.sub{font-family:var(--font)}
+.btn{font-weight:700;font-size:.95rem}
+.menu a{font-weight:600;font-size:.92rem}
+.pill{font-weight:700;font-size:.95rem}
+.sub{font-weight:500;font-size:.92rem}
+.card-body p,.svc p{font-size:.92rem}
+.form label{font-weight:600}
+.form input,.form select,.form textarea{font-family:var(--font);font-size:.95rem}
+.info dt{font-weight:500}
+.info dd{font-weight:600}
+.foot{font-size:.92rem}
+.artist span,.pd-price,.pd-row b{font-weight:700}
