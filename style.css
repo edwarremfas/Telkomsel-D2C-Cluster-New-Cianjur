@@ -462,25 +462,27 @@ body{font-size:1rem;line-height:1.7;font-weight:400}
 @keyframes spark-rise{0%{opacity:0;transform:translateY(24px)}25%{opacity:.9}100%{opacity:0;transform:translateY(-130px)}}
 .event-visual.off .beam,.event-visual.off .lamp,.event-visual.off .crowd-row,.event-visual.off .spark{animation-play-state:paused}
 
-
-/* ===== Mini player musik ===== */
-.mp{position:fixed;left:1.1rem;bottom:1.1rem;z-index:39;font-family:var(--font)}
-.mp-fab{width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(16,26,42,.35)}
-.mp.on .mp-fab{background:var(--red);animation:mp-pulse 2.4s ease-in-out infinite}
-@keyframes mp-pulse{50%{box-shadow:0 0 0 9px rgba(236,29,37,.18),0 6px 20px rgba(16,26,42,.35)}}
-.mp-fab:focus-visible,.mp button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--navy)}
-.mp-panel{position:absolute;left:0;bottom:64px;width:min(290px,calc(100vw - 2.2rem));background:var(--navy);color:#fff;border-radius:16px;padding:1rem;box-shadow:0 14px 40px rgba(16,26,42,.45)}
-.mp-panel[hidden]{display:none}
-.mp-now{display:flex;flex-direction:column;gap:2px;margin-bottom:.7rem}
-.mp-now b{font-size:1rem}
-.mp-now span{font-size:.85rem;color:var(--on-navy-muted)}
-.mp-ctrl{display:flex;align-items:center;justify-content:center;gap:.9rem;margin-bottom:.7rem}
-.mp-ctrl button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
-.mp-ctrl .mp-big{width:50px;height:50px;background:var(--red)}
-.mp-panel input[type=range]{width:100%;accent-color:var(--red);margin-bottom:.5rem}
-.mp-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14);max-height:170px;overflow:auto}
-.mp-list button{width:100%;display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;text-align:left;background:none;border:0;color:#fff;padding:.55rem .3rem;cursor:pointer;font:inherit;font-size:.9rem;border-radius:8px}
-.mp-list button span{color:var(--on-navy-muted);font-size:.8rem}
-.mp-list button.cur{color:#ff8b90}
-.mp-list button:hover{background:rgba(255,255,255,.08)}
-@media (prefers-reduced-motion:reduce){.mp.on .mp-fab{animation:none}}
+/* ===== Chat tim (klik logo D2C) ===== */
+.logo-btn{background:none;border:0;padding:0;cursor:pointer;border-radius:50%;line-height:0;display:block}
+.logo-btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.brand-link{text-decoration:none;color:inherit}
+.cd-wrap{position:fixed;inset:0;z-index:400;visibility:hidden;transition:visibility 0s .32s}
+.cd-wrap.open{visibility:visible;transition-delay:0s}
+.cd-back{position:absolute;inset:0;background:rgba(16,26,42,.55);opacity:0;transition:opacity .3s}
+.cd-wrap.open .cd-back{opacity:1}
+.cd{position:absolute;left:0;top:0;bottom:0;width:min(380px,92vw);background:#fff;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:8px 0 40px rgba(16,26,42,.3);outline:none}
+.cd-wrap.open .cd{transform:none}
+.cd-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;padding:1.2rem 1.2rem 1rem;background:var(--red);color:#fff}
+.cd-head h2{margin:0 0 .25rem;font-size:1.25rem;color:#fff}
+.cd-head p{margin:0;font-size:.88rem;opacity:.92}
+.cd-x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer}
+.cd-x:hover{background:rgba(255,255,255,.3)}
+.cd-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cd-list{list-style:none;margin:0;padding:.4rem 0 1rem;overflow:auto;flex:1}
+.cd-list a{display:flex;align-items:center;gap:.9rem;padding:.7rem 1.2rem;text-decoration:none;color:var(--navy);border-bottom:1px solid var(--line)}
+.cd-list a:hover,.cd-list a:focus-visible{background:#fff1f1;outline:none}
+.cd-list img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--red);flex:none;background:#f3f4f6}
+.cd-name{flex:1;font-weight:700;font-size:1rem;line-height:1.25}
+.cd-name small{display:block;font-weight:500;font-size:.8rem;color:#566074;margin-top:2px}
+.cd-list svg{color:var(--red);flex:none}
+@media (prefers-reduced-motion:reduce){.cd,.cd-back{transition:none}}

@@ -40,10 +40,12 @@
 
 <header class="nav" id="top">
   <div class="nav-in">
-    <a class="brand" href="#top" aria-label="D2C New Cianjur, Telkomsel New Cluster Cianjur, ke atas">
-      <img class="logo" src="assets/logo/logo-d2c-160.webp" srcset="assets/logo/logo-d2c-160.webp 1x, assets/logo/logo-d2c-360.webp 2x" width="54" height="54" alt="" decoding="async">
-      <span class="brand-text"><b>Telkomsel</b><span>New Cluster Cianjur</span></span>
-    </a>
+    <div class="brand">
+      <button type="button" class="logo-btn" id="chatOpen" aria-haspopup="dialog" aria-controls="chatDrawer" aria-expanded="false" aria-label="Ngobrol dengan tim D2C New Cianjur via WhatsApp" title="Ngobrol dengan tim kami">
+        <img class="logo" src="assets/logo/logo-d2c-160.webp" srcset="assets/logo/logo-d2c-160.webp 1x, assets/logo/logo-d2c-360.webp 2x" width="54" height="54" alt="" decoding="async">
+      </button>
+      <a class="brand-link" href="#top" aria-label="Telkomsel New Cluster Cianjur, ke atas"><span class="brand-text"><b>Telkomsel</b><span>New Cluster Cianjur</span></span></a>
+    </div>
     <button class="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     <nav id="menu" class="menu" aria-label="Menu utama">
       <a href="#produk">Produk</a>
@@ -221,6 +223,6 @@
 <script src="promo-event.js"></script>
 <script src="script.js"></script>
 <script src="motion.js" defer></script>
-<script src="music.js" defer></script>
+<script src="chat.js" defer></script>
 </body>
 </html>
