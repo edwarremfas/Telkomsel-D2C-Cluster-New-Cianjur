@@ -18,3 +18,16 @@ Buka `script.js`, edit bagian `CONFIG` paling atas:
 ## Logo & gerak
 - Logo: `assets/logo/logo-d2c-160.webp` (+360 untuk layar retina), favicon `favicon.png`.
 - Animasi ada di bagian bawah `style.css` dan `motion.js`. Semua mati otomatis kalau perangkat memakai "kurangi gerakan".
+
+## Chat tim (klik logo D2C di kiri atas)
+- File `chat.js`: daftar `TIM` berisi nama, nomor WhatsApp (format `62xxxxxxxxxx`), dan foto di `assets/team/`.
+- Tambah/ubah kontak cukup edit daftar itu; tampilan panel ada di bagian bawah `style.css`.
+
+## Foto artis
+- Daftar `artists` di `script.js` (foto di `assets/artists/`). Isi `name` kalau ingin ada keterangan di bawah foto.
+
+## Photobox (menu di pojok kanan atas)
+- Menu **Photobox** membuka tampilan baru di alamat `#photobox`. Kembali: tombol Back HP/browser, atau buka menu (garis tiga) lalu pilih **Dashboard**.
+- File `photobox.js` (logika kamera, filter, strip foto) dan bagian `.pb` di `index.html` + `style.css`.
+- Kamera hanya jalan di alamat **https** (Vercel sudah https) atau localhost. Kalau kamera ditolak, pengunjung bisa memilih 4 foto dari galeri.
+- Mengubah teks di strip foto: cari `TELKOMSEL D2C CIANJUR` dan tagline di fungsi `compose()` pada `photobox.js`.
