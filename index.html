@@ -21,6 +21,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
@@ -48,10 +49,12 @@
     </div>
     <button class="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     <nav id="menu" class="menu" aria-label="Menu utama">
+      <a href="#top" id="menuDash" class="menu-dash" hidden>Dashboard</a>
       <a href="#produk">Produk</a>
       <a href="#promo">Promo & Event</a>
       <a href="#support">Support Event</a>
       <a href="#tentang">Tentang</a>
+      <a href="#photobox" class="menu-pb"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-camera"/></svg>Photobox</a>
       <a href="#kontak" class="menu-cta">Pesan</a>
     </nav>
   </div>
@@ -178,6 +181,67 @@
 </section>
 </main>
 
+<!-- ===== PHOTOBOX (dibuka dari menu, alamat #photobox) ===== -->
+<section class="pb" id="photobox" data-s="intro" aria-labelledby="pbTitle" hidden>
+  <div class="pb-in">
+    <div class="pb-head">
+      <h2 id="pbTitle" tabindex="-1">Photobox</h2>
+      <p>Foto 4 pose, pilih filter dan bingkai, lalu unduh strip fotomu.</p>
+    </div>
+    <div class="pb-grid">
+      <div class="pb-left">
+        <div class="pb-capture">
+          <div class="pb-stage">
+            <video id="pbVideo" playsinline muted></video>
+            <div class="pb-intro">
+              <svg class="ic" width="44" height="44" aria-hidden="true"><use href="#i-camera"/></svg>
+              <p>Foto diproses di perangkatmu dan tidak diunggah ke mana pun.</p>
+              <button type="button" class="btn btn-red" id="pbOn">Aktifkan kamera</button>
+              <button type="button" class="pb-link" id="pbPick">atau pilih 4 foto dari galeri</button>
+            </div>
+            <div class="pb-count" id="pbCount" aria-hidden="true"></div>
+            <div class="pb-flash" id="pbFlash"></div>
+          </div>
+          <ol class="pb-thumbs" id="pbThumbs" aria-label="Foto yang sudah diambil"></ol>
+        </div>
+        <div class="pb-result">
+          <canvas id="pbStrip" width="600" height="1862" role="img" aria-label="Hasil strip foto"></canvas>
+        </div>
+      </div>
+      <div class="pb-panel">
+        <div class="pb-act pb-act-live">
+          <button type="button" class="btn btn-red" id="pbStart"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-camera"/></svg>Mulai foto</button>
+          <button type="button" class="btn btn-ghost" id="pbFlip">Ganti kamera</button>
+        </div>
+        <div class="pb-act pb-act-result">
+          <button type="button" class="btn btn-red" id="pbDl">Unduh foto</button>
+          <button type="button" class="btn btn-ghost" id="pbShare" hidden>Bagikan</button>
+          <button type="button" class="btn btn-ghost" id="pbAgain">Foto lagi</button>
+        </div>
+        <p class="pb-msg" id="pbMsg" role="status"></p>
+        <fieldset class="pb-fs"><legend>Filter</legend>
+          <div class="pb-chips">
+            <label><input type="radio" name="pbF" value="normal" checked><span>Normal</span></label>
+            <label><input type="radio" name="pbF" value="bw"><span>Hitam putih</span></label>
+            <label><input type="radio" name="pbF" value="sepia"><span>Sepia</span></label>
+            <label><input type="radio" name="pbF" value="vintage"><span>Vintage</span></label>
+            <label><input type="radio" name="pbF" value="cerah"><span>Cerah</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="pb-fs"><legend>Bingkai</legend>
+          <div class="pb-chips">
+            <label><input type="radio" name="pbB" value="merah" checked><span><i style="background:#EC1D25"></i>Merah</span></label>
+            <label><input type="radio" name="pbB" value="putih"><span><i style="background:#fff"></i>Putih</span></label>
+            <label><input type="radio" name="pbB" value="hitam"><span><i style="background:#111418"></i>Hitam</span></label>
+            <label><input type="radio" name="pbB" value="navy"><span><i style="background:#172337"></i>Navy</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <input type="file" id="pbFile" accept="image/*" multiple hidden>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
@@ -224,5 +288,6 @@
 <script src="script.js"></script>
 <script src="motion.js" defer></script>
 <script src="chat.js" defer></script>
+<script src="photobox.js" defer></script>
 </body>
 </html>
