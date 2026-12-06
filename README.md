@@ -31,3 +31,8 @@ Buka `script.js`, edit bagian `CONFIG` paling atas:
 - File `photobox.js` (logika kamera, filter, strip foto) dan bagian `.pb` di `index.html` + `style.css`.
 - Kamera hanya jalan di alamat **https** (Vercel sudah https) atau localhost. Kalau kamera ditolak, pengunjung bisa memilih 4 foto dari galeri.
 - Mengubah teks di strip foto: cari `TELKOMSEL D2C CIANJUR` dan tagline di fungsi `compose()` pada `photobox.js`.
+
+### Bentuk bingkai & teks (Photobox)
+- Bentuk: **Strip 2×6** (3–4 foto), **Postcard 4×6** (1, 2, 4, atau 6 foto), **Polaroid 1:1**, **Wide**. Ukuran dan posisi tiap bentuk ada di fungsi `plan()` pada `photobox.js`.
+- Teks bingkai (judul, teks bawah, tanggal) bisa diedit pengunjung. Isi awalnya ada di atribut `value` pada `#pbT1`, `#pbT2` di `index.html`.
+- Hasil diunduh sebagai JPG. Menambah warna bingkai: tambah baris di `FRAMES` (`photobox.js`) dan satu chip di bagian "Warna bingkai" pada `index.html`.

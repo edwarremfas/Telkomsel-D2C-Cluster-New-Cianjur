@@ -186,7 +186,7 @@
   <div class="pb-in">
     <div class="pb-head">
       <h2 id="pbTitle" tabindex="-1">Photobox</h2>
-      <p>Foto 4 pose, pilih filter dan bingkai, lalu unduh strip fotomu.</p>
+      <p>Pilih bentuk bingkai, edit teksnya, ambil foto, lalu unduh hasilnya.</p>
     </div>
     <div class="pb-grid">
       <div class="pb-left">
@@ -205,7 +205,7 @@
           <ol class="pb-thumbs" id="pbThumbs" aria-label="Foto yang sudah diambil"></ol>
         </div>
         <div class="pb-result">
-          <canvas id="pbStrip" width="600" height="1862" role="img" aria-label="Hasil strip foto"></canvas>
+          <canvas id="pbStrip" width="600" height="1800" role="img" aria-label="Hasil strip foto"></canvas>
         </div>
       </div>
       <div class="pb-panel">
@@ -219,6 +219,25 @@
           <button type="button" class="btn btn-ghost" id="pbAgain">Foto lagi</button>
         </div>
         <p class="pb-msg" id="pbMsg" role="status"></p>
+        <fieldset class="pb-fs"><legend>Bentuk bingkai</legend>
+          <div class="pb-chips">
+            <label><input type="radio" name="pbL" value="strip" checked><span>Strip 2×6</span></label>
+            <label><input type="radio" name="pbL" value="postcard"><span>Postcard 4×6</span></label>
+            <label><input type="radio" name="pbL" value="polaroid"><span>Polaroid 1:1</span></label>
+            <label><input type="radio" name="pbL" value="wide"><span>Wide</span></label>
+          </div>
+          <p class="pb-hint" id="pbHint"></p>
+        </fieldset>
+        <fieldset class="pb-fs" id="pbCountsFs"><legend>Jumlah foto</legend>
+          <div class="pb-chips" id="pbCounts"></div>
+        </fieldset>
+        <fieldset class="pb-fs"><legend>Teks bingkai</legend>
+          <label class="pb-f"><span>Judul</span><input type="text" id="pbT1" maxlength="32" value="TELKOMSEL D2C CIANJUR" autocomplete="off"></label>
+          <label class="pb-f"><span>Teks bawah</span><input type="text" id="pbT2" maxlength="56" value="Solusi Konektivitas untuk Setiap Acara" autocomplete="off"></label>
+          <label class="pb-f"><span>Tanggal / keterangan</span><input type="text" id="pbT3" maxlength="32" value="" autocomplete="off"></label>
+          <label class="pb-ck"><input type="checkbox" id="pbLogo" checked> Tampilkan logo D2C</label>
+          <button type="button" class="pb-link pb-reset" id="pbReset">Kembalikan teks awal</button>
+        </fieldset>
         <fieldset class="pb-fs"><legend>Filter</legend>
           <div class="pb-chips">
             <label><input type="radio" name="pbF" value="normal" checked><span>Normal</span></label>
@@ -228,7 +247,7 @@
             <label><input type="radio" name="pbF" value="cerah"><span>Cerah</span></label>
           </div>
         </fieldset>
-        <fieldset class="pb-fs"><legend>Bingkai</legend>
+        <fieldset class="pb-fs"><legend>Warna bingkai</legend>
           <div class="pb-chips">
             <label><input type="radio" name="pbB" value="merah" checked><span><i style="background:#EC1D25"></i>Merah</span></label>
             <label><input type="radio" name="pbB" value="putih"><span><i style="background:#fff"></i>Putih</span></label>
