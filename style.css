@@ -555,3 +555,12 @@ body.is-pb .fab{display:none}
 .pb-reset{display:block;margin-top:.6rem;color:var(--navy);padding:.3rem 0}
 .pb-reset:focus-visible{outline-color:var(--navy)}
 .pb-msg:empty{display:none}
+
+/* ===== Tombol login admin ===== */
+.menu .menu-admin{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:40px;height:40px;padding:0;border:1.5px solid var(--line);border-radius:50%;color:inherit}
+.menu .menu-admin span{display:none}
+.menu .menu-admin:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:820px){
+  .menu .menu-admin{width:auto;height:auto;border:0;border-radius:0;justify-content:flex-start;padding:.9rem 0;border-bottom:1px solid var(--line)}
+  .menu .menu-admin span{display:inline}
+}
