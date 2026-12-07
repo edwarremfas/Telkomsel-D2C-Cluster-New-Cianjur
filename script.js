@@ -152,12 +152,12 @@ $("#events").innerHTML = evs.map(e => `
     ${e.thumb ? `<img class="promo-thumb" src="${esc(e.thumb)}" alt="${esc(e.title)}" loading="lazy"><span class="thumb-play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>` : ""}
     ${e.image || e.thumb ? "" : `<div class="promo-art" aria-hidden="true">${typeof ART[e.art] === "function" ? ART[e.art](640, 400) : ART[e.art]}</div>`}
     ${e.image ? `<a class="promo-img" href="${esc(e.image)}" target="_blank" rel="noopener" aria-label="Lihat gambar ${esc(e.title)}"><img src="${esc(e.image)}" alt="Poster ${esc(e.title)}" loading="lazy"></a>` : ""}
-    ${e.thumb ? "" : `<div class="promo-body">
+    ${`<div class="promo-body">
       <p class="promo-meta"><span>${e.tag}</span>${e.date}</p>
       <h3>${e.title}</h3>
       <p>${e.text}</p>
       ${e.video
-        ? `<span class="btn btn-white btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Putar video</span>`
+        ? `<div class="promo-actions"><span class="btn btn-white btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Putar video</span><a class="btn btn-red btn-sm" data-wa="${esc(e.wa || "Halo kak, saya mau tanya tentang " + e.title + ".")}">Tanya via WhatsApp</a></div>`
         : `<a class="btn btn-white btn-sm" data-wa="${esc(e.wa || "Halo kak, saya mau info lebih lanjut tentang " + e.title + ".")}">Info lebih lanjut${icon("arrow", 16)}</a>`}
     </div>`}
   </article>`).join("");
@@ -211,6 +211,9 @@ function closeVideo() {
 document.querySelectorAll("[data-video]").forEach(a => {
   a.addEventListener("click", () => openVideo(a.dataset.video, a));
   a.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openVideo(a.dataset.video, a); } });
+});
+document.querySelectorAll("[data-video] [data-wa]").forEach(a => {
+  ["click", "keydown"].forEach(t => a.addEventListener(t, (e) => e.stopPropagation()));
 });
 vm.addEventListener("click", (e) => { if (e.target.closest("[data-vclose]")) closeVideo(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && vm.classList.contains("open")) closeVideo(); });

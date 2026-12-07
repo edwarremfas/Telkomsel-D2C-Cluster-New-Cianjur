@@ -564,3 +564,14 @@ body.is-pb .fab{display:none}
   .menu .menu-admin{width:auto;height:auto;border:0;border-radius:0;justify-content:flex-start;padding:.9rem 0;border-bottom:1px solid var(--line)}
   .menu .menu-admin span{display:inline}
 }
+
+/* ===== Kartu bertumbnail: gambar transparan supaya keterangan terbaca ===== */
+.promo.has-thumb::before{display:block;background:linear-gradient(to top,rgba(16,26,42,.95) 0%,rgba(16,26,42,.75) 50%,rgba(16,26,42,.25) 100%)}
+.promo.has-thumb .promo-thumb{opacity:.5}
+.promo.has-thumb:hover .promo-thumb{opacity:.65}
+.promo.has-thumb:not(.featured){aspect-ratio:auto;min-height:280px}
+.promo.has-thumb .promo-body{align-self:flex-end;width:100%;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.promo.has-thumb .thumb-play{left:auto;right:1.1rem;top:1.1rem;margin:0;width:54px;height:54px}
+.promo-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
+.promo-actions .btn{margin-top:0}
+.promo.has-video:hover .btn-red{background:linear-gradient(135deg,#E0141C,#F2441B);transform:none}
