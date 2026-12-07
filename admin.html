@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#ddd;--card:#f6f6f6;--red:#EC1D25}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--mut:#aaa;--line:#333;--card:#222}}
+*{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:var(--bg);color:var(--fg);margin:0;padding:16px;max-width:860px;margin-inline:auto}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 2px}
+button{padding:9px 14px;border:0;border-radius:8px;background:var(--red);color:#fff;font:inherit;cursor:pointer}
+button.g{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:5}
+#msg{color:var(--mut);font-size:13px}.hide{display:none}h3{margin:14px 0 4px}
+</style></head><body>
+<div id="login" class="box"><h2>Login admin</h2>
+<label>Email</label><input id="em" type="email" autocomplete="username">
+<label>Password</label><input id="pw" type="password" autocomplete="current-password">
+<p><button id="go">Masuk</button> <span id="lmsg" style="color:var(--red)"></span></p></div>
+
+<div id="app" class="hide">
+<div class="bar"><button id="tabP" class="g">Promo &amp; Event</button><button id="tabH" class="g">Harga paket</button>
+<button id="save">Simpan</button><button id="out" class="g">Keluar</button><span id="msg"></span></div>
+<div id="view"></div></div>
+
+<script src="produk.js"></script><script src="promo-event.js"></script><script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+if(!window.SB||!SB.url||!SB.key){document.body.innerHTML='<p>Isi <b>url</b> dan <b>key</b> di config.js dulu.</p>';throw 0}
+var sb=supabase.createClient(SB.url,SB.key),promo,produk,tab='p';
+function h(t,a,k){var e=document.createElement(t);for(var x in a||{})e[x]=a[x];(k||[]).forEach(function(c){e.append(c)});return e}
+function say(t){$('msg').textContent=t}
+async function upload(file){
+  var n=Date.now()+'-'+file.name.replace(/[^a-z0-9.]/gi,'-').toLowerCase();
+  var r=await sb.storage.from('media').upload(n,file,{cacheControl:'31536000'});
+  if(r.error)throw r.error;return sb.storage.from('media').getPublicUrl(n).data.publicUrl}
+function field(o,k,label,up){
+  var i=h('input',{value:o[k]||'',oninput:function(){o[k]=i.value}});
+  var w=h('div',{},[h('label',{textContent:label||k}),i]);
+  if(up){var f=h('input',{type:'file',accept:'image/*',onchange:async function(){
+    if(!f.files[0])return;say('Mengunggah...');
+    try{o[k]=await upload(f.files[0]);i.value=o[k];say('Terunggah. Klik Simpan.')}catch(e){say('Gagal unggah: '+e.message)}}});
+    w.append(f)}
+  return w}
+function promoView(){
+  var v=h('div');
+  promo.forEach(function(c,n){
+    var b=h('div',{className:'box'}),r=h('div',{className:'row'});
+    ['tag','date','title','sampai'].forEach(function(k){r.append(field(c,k,k==='sampai'?'sampai (YYYY-MM-DD)':k))});
+    b.append(r,field(c,'text','teks'),field(c,'image','gambar promo (opsional)',1),field(c,'thumb','thumbnail video (opsional)',1),
+      field(c,'video','link video Instagram/YouTube (opsional)'),field(c,'wa','pesan WhatsApp (opsional)'));
+    var fe=h('input',{type:'checkbox',checked:!!c.featured,style:'width:auto',onchange:function(){c.featured=fe.checked}});
+    b.append(h('label',{},[fe,' kartu besar (featured)']),h('button',{className:'g',textContent:'Hapus kartu',onclick:function(){if(confirm('Hapus kartu ini?')){promo.splice(n,1);draw()}}}));
+    v.append(b)});
+  v.append(h('button',{className:'g',textContent:'+ Tambah kartu',onclick:function(){promo.push({art:'promo',tag:'Promo',date:'',title:'',text:''});draw()}}));
+  return v}
+function node(o,title){
+  var d=h('div');if(title)d.append(h('h3',{textContent:title}));
+  Object.keys(o).forEach(function(k){var x=o[k];
+    if(typeof x==='string'){d.append(field(o,k,k,k==='gambar'||k==='logo'))}
+    else if(Array.isArray(x)&&x.length&&x[0]&&('nama' in x[0])&&('harga' in x[0]||'keterangan' in x[0])){d.append(pkgs(x,k))}
+    else if(Array.isArray(x)){x.forEach(function(it,n){if(it&&typeof it==='object')d.append(node(it,(it.nama||k)+' #'+(n+1)))})}
+    else if(x&&typeof x==='object'){d.append(node(x,k))}});
+  return d}
+function pkgs(a,k){
+  var w=h('div',{className:'box'},[h('b',{textContent:'Paket'})]);
+  a.forEach(function(p,n){var r=h('div',{className:'row'});
+    ['nama','merek','harga','hargaCoret','keterangan','mulai','sampai'].forEach(function(f){if(f in p||['nama','harga','keterangan'].indexOf(f)>-1)r.append(field(p,f,f==='harga'?'harga (kosong = tanya harga)':f))});
+    r.append(h('button',{className:'g',textContent:'Hapus',onclick:function(){a.splice(n,1);draw()}}));
+    w.append(r,h('hr'))});
+  w.append(h('button',{className:'g',textContent:'+ Paket',onclick:function(){a.push({nama:'',harga:'',keterangan:''});draw()}}));
+  return w}
+function draw(){var v=$('view');v.innerHTML='';
+  if(tab==='p')v.append(promoView());
+  else Object.keys(produk).forEach(function(k){v.append(node(produk[k],k))})}
+$('tabP').onclick=function(){tab='p';draw()};$('tabH').onclick=function(){tab='h';draw()};
+$('save').onclick=async function(){say('Menyimpan...');var t=new Date().toISOString();
+  var r=await sb.from('site_data').upsert([{key:'promo_event',value:promo,updated_at:t},{key:'produk',value:produk,updated_at:t}]);
+  say(r.error?'Gagal: '+r.error.message:'Tersimpan. Situs langsung memakai data baru.')};
+$('out').onclick=async function(){await sb.auth.signOut();location.reload()};
+async function start(){
+  var r=await sb.from('site_data').select('key,value'),m={};(r.data||[]).forEach(function(x){m[x.key]=x.value});
+  promo=JSON.parse(JSON.stringify(m.promo_event||window.PROMO_EVENT||[]));
+  produk=JSON.parse(JSON.stringify(m.produk||window.PRODUK||{}));
+  $('login').classList.add('hide');$('app').classList.remove('hide');draw()}
+$('go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});
+  if(r.error)$('lmsg').textContent='Login gagal.';else start()};
+sb.auth.getSession().then(function(r){if(r.data.session)start()});
+</script></body></html>
