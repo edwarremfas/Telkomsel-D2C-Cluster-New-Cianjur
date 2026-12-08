@@ -40,7 +40,7 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 const hasWebGL = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } };
 
 let threeP;
-const loadThree = () => (threeP = threeP || import(CFG.threeUrl));
+const loadThree = () => (threeP = threeP || import(CFG.threeUrl).catch((e) => { threeP = null; throw e; }));
 
 /* ---------- Baca GLB (mesh tanpa material: POSITION + indices) ---------- */
 const modelCache = {};
@@ -59,7 +59,7 @@ function fetchModel(urls) {
       });
     }).catch(next);
   };
-  return (modelCache[key] = next());
+  return (modelCache[key] = next().catch((e) => { delete modelCache[key]; throw e; }));
 }
 
 function parseGLB(buf) {
@@ -75,8 +75,16 @@ function parseGLB(buf) {
     const acc = json.accessors[ai], bv = json.bufferViews[acc.bufferView];
     const comps = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[acc.type];
     const Arr = { 5126: Float32Array, 5125: Uint32Array, 5123: Uint16Array, 5121: Uint8Array }[acc.componentType];
-    const start = (bv.byteOffset || 0) + (acc.byteOffset || 0);
-    return new Arr(bin.slice(start, start + acc.count * comps * Arr.BYTES_PER_ELEMENT));
+    const start = (bv.byteOffset || 0) + (acc.byteOffset || 0), size = comps * Arr.BYTES_PER_ELEMENT;
+    if (bv.byteStride && bv.byteStride !== size) {   // data interleaved: salin per elemen
+      const out = new Arr(acc.count * comps), src = new DataView(bin);
+      for (let i = 0; i < acc.count; i++) for (let c = 0; c < comps; c++) {
+        const o = start + i * bv.byteStride + c * Arr.BYTES_PER_ELEMENT;
+        out[i * comps + c] = Arr === Float32Array ? src.getFloat32(o, true) : Arr === Uint32Array ? src.getUint32(o, true) : Arr === Uint16Array ? src.getUint16(o, true) : src.getUint8(o);
+      }
+      return out;
+    }
+    return new Arr(bin.slice(start, start + acc.count * size));
   };
   const pos = read(prim.attributes.POSITION);
   let idx = prim.indices !== undefined ? read(prim.indices) : null;
