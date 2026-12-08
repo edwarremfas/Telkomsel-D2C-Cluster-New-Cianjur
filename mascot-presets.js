@@ -34,6 +34,21 @@ export const SHARED = {
   }
 };
 
+/* Mata (decal): putih mata + iris + pupil + kilau. Model aslinya tidak punya warna mata, jadi digambar di sini. */
+function eyeDraw(iris, look) {
+  return (done) => {
+    const W = 128, H = 128, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d'), ox = (look || 0) * 10;
+    g.beginPath(); g.ellipse(64, 64, 48, 54, 0, 0, Math.PI * 2); g.fillStyle = '#ffffff'; g.fill();
+    g.lineWidth = 5; g.strokeStyle = 'rgba(60,35,25,.55)'; g.stroke();
+    g.beginPath(); g.arc(64 + ox, 68, 36, 0, Math.PI * 2); g.fillStyle = iris; g.fill();
+    g.beginPath(); g.arc(64 + ox, 68, 19, 0, Math.PI * 2); g.fillStyle = '#120a08'; g.fill();
+    g.beginPath(); g.arc(52 + ox, 54, 10, 0, Math.PI * 2); g.fillStyle = '#ffffff'; g.fill();
+    g.beginPath(); g.arc(76 + ox, 80, 5, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,.85)'; g.fill();
+    done(cv);
+  };
+}
+
 function smooth(a, b, v) {
   const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
   return t * t * (3 - 2 * t);
@@ -102,7 +117,7 @@ export const PRESETS = {
         c.lerp(cs.shoeUpper, 1 - smooth(Z.shoeY - 0.012, Z.shoeY + 0.012, y));
         c.lerp(cs.sole, 1 - smooth(Z.soleY - 0.012, Z.soleY + 0.012, y));
         const face = smooth(Z.chinY - 0.01, Z.chinY + 0.01, y) * (1 - smooth(Z.browY - 0.01, Z.browY + 0.01, y)) * smooth(Z.faceZ - 0.01, Z.faceZ + 0.01, z);
-        const hair = smooth(Z.hairBackY - 0.01, Z.hairBackY + 0.01, y) * (1 - face);
+        const hair = smooth(Z.hairBackY - 0.01, Z.hairBackY + 0.01, y);   // rambut penuh dulu, lalu kulit menimpa: garis rambut tidak berbayang biru
         c.lerp(cs.hair, hair);
         c.lerp(cs.skin, face);
         const hand = smooth(Z.handZ - 0.01, Z.handZ + 0.01, z) * smooth(0.12, 0.16, y) * (1 - smooth(0.52, 0.56, y)) * (1 - smooth(-0.21, -0.19, x));
@@ -112,8 +127,12 @@ export const PRESETS = {
       return out;
     },
     emblem: { at: [0.115, 0.285], shape: 'circle', size: 0.058, draw: byuEmblem },
+    decals: [
+      { at: [-0.035, 0.655], shape: 'plane', size: 0.068, aspect: 1, lift: 0.004, offset: -4, draw: eyeDraw('#5a3a22', 0.3) },
+      { at: [0.095, 0.655], shape: 'plane', size: 0.068, aspect: 1, lift: 0.004, offset: -4, draw: eyeDraw('#5a3a22', 0.3) }
+    ],
     messages: [
-      { text: 'Halo, aku Bayu, maskot by.U! 👋' },
+      { text: 'Bayu dimari! Ada Bayu, kalian happy? 😄' },
       { text: 'Lagi cari kuota atau kartu perdana by.U? Tanya aja ke kami di WhatsApp.', wa: true, waText: 'Halo Bayu, saya mau tanya soal produk by.U / Telkomsel.' },
       { text: 'Butuh vendor event atau promo Telkomsel di Cianjur? Chat kami ya.', wa: true, waText: 'Halo Bayu, saya mau tanya soal produk by.U / Telkomsel.' },
       { text: 'Geser aku ke kiri atau kanan buat muter 360°!' }
@@ -157,8 +176,12 @@ export const PRESETS = {
       return out;
     },
     emblem: { at: [0.15, 0.33], shape: 'plane', size: 0.15, aspect: 230 / 600, draw: simpatiEmblem },
+    decals: [
+      { at: [-0.012, 0.717], shape: 'plane', size: 0.046, aspect: 1, lift: 0.004, offset: -4, draw: eyeDraw('#4a2e1c', 0.1) },
+      { at: [0.062, 0.717], shape: 'plane', size: 0.046, aspect: 1, lift: 0.004, offset: -4, draw: eyeDraw('#4a2e1c', 0.1) }
+    ],
     messages: [
-      { text: 'Halo, aku Simpa, maskot Simpati! 👋' },
+      { text: 'Halo, aku Simpa, aku emaknya Bayu 👋' },
       { text: 'Mau perdana Simpati atau paket data baru? Tanya aja ke kami di WhatsApp.', wa: true, waText: 'Halo Simpa, saya mau tanya soal produk Simpati / Telkomsel.' },
       { text: 'Butuh internet rumah atau promo Telkomsel di Cianjur? Chat kami ya.', wa: true, waText: 'Halo Simpa, saya mau tanya soal produk Simpati / Telkomsel.' },
       { text: 'Geser aku ke kiri atau kanan buat muter 360°!' }

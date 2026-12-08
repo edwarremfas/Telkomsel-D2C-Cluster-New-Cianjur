@@ -587,20 +587,20 @@ body.is-pb .fab{display:none}
 .promo.has-thumb .promo-body .btn{text-shadow:none}
 
 /* ===== Maskot 3D: gaya kanvas, balon & bayangan ada di mascot-core.js (satu sumber untuk Bayu dan Simpa) ===== */
-.mascot-duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:min(560px,92%);height:340px;margin:2.5rem auto}
-@media(max-width:560px){.mascot-duo{height:330px;gap:.5rem}}
+.mascot-duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:min(560px,92%);height:460px;margin:2.5rem auto}
+@media(max-width:560px){.mascot-duo{height:440px;gap:.5rem}}
 .mascot-duo [data-mascot]{min-height:0;height:100%}
 
 /* ===== Panggung maskot (bagian kontak) ===== */
 .mascot-stage{position:relative;max-width:360px;margin-top:1.8rem}
 .mascot-stage[data-armed]:not(.in){opacity:0;transform:translateY(16px)}
 .mascot-stage[data-armed]{transition:opacity .6s ease,transform .6s ease}
-.ms-view{position:relative;height:340px;transition:transform .35s ease}
+.ms-view{position:relative;height:460px;transition:transform .35s ease}
 .ms-view[hidden]{display:none}
 .ms-view:hover{transform:scale(1.025)}
 .ms-view [data-mascot],.ms-view .mascot{height:100%;min-height:0}
 .ms-switch{display:flex;gap:.5rem;justify-content:center;margin-top:.6rem}
 .ms-switch button{font:inherit;font-size:.85rem;font-weight:600;padding:.45rem .95rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:#172337;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .ms-switch button[aria-pressed="true"]{background:var(--red-action);border-color:transparent;color:#fff}
-@media(max-width:560px){.ms-view{height:300px}}
+@media(max-width:560px){.ms-view{height:420px}}
 @media(prefers-reduced-motion:reduce){.mascot-stage[data-armed]{opacity:1;transform:none;transition:none}.ms-view{transition:none}}

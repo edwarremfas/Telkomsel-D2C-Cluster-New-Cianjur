@@ -24,10 +24,11 @@ const CFG = Object.assign({}, SHARED, window.MASCOT_CONFIG || {});
 const CSS = [
   '.mascot{position:relative;width:100%;height:100%;min-height:320px;z-index:1;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}',
   '.mascot.is-ready{opacity:1;transform:none}',
-  '.mascot canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;cursor:grab;touch-action:pan-y;outline:none}',
+  '.mascot canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - var(--bubble-space,120px));pointer-events:auto;cursor:grab;touch-action:pan-y;outline:none}',
   '.mascot.is-drag canvas{cursor:grabbing}',
   '.mascot-shadow{position:absolute;left:50%;bottom:4px;width:72%;height:18px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(23,35,55,.3),rgba(23,35,55,0) 70%);pointer-events:none}',
-  '.mascot-bubble{position:absolute;right:0;top:0;width:min(200px,62%);padding:10px 12px;background:#fff;color:#172337;border-radius:14px;box-shadow:0 8px 24px rgba(23,35,55,.18);font:600 13px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;pointer-events:auto;opacity:0;transform:translateY(6px) scale(.96);transform-origin:left center;transition:opacity .25s ease,transform .25s ease;visibility:hidden}',
+  '.mascot-bubble{position:absolute;left:0;right:0;margin:0 auto;top:0;width:min(240px,92%);box-sizing:border-box;padding:10px 12px;background:#fff;color:#172337;border-radius:14px;box-shadow:0 8px 24px rgba(23,35,55,.18);font:600 13px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;pointer-events:auto;opacity:0;transform:translateY(6px) scale(.96);transform-origin:center bottom;transition:opacity .25s ease,transform .25s ease;visibility:hidden}',
+  '.mascot-bubble:after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:0 0 3px 0}',
   '.mascot-bubble.is-on{opacity:1;transform:none;visibility:visible}',
   '.mascot-bubble p{margin:0}',
   '.mascot-cta{display:inline-block;margin-top:8px;padding:6px 12px;background:#d0111a;color:#fff!important;border-radius:999px;font-weight:700;font-size:12px;text-decoration:none}',
@@ -147,12 +148,12 @@ export function mountMascot(host, id, opts) {
     const pivot = new T.Group(); pivot.add(mesh); scene.add(pivot);
     pivot.updateMatrixWorld(true);
 
-    /* emblem di dada */
-    if (P.emblem) P.emblem.draw((cv) => {
+    /* emblem di dada + hiasan lain (mis. mata): tiap decal ditempel ke permukaan mesh lewat raycast dari depan */
+    const decals = (P.emblem ? [P.emblem] : []).concat(P.decals || []);
+    decals.forEach((E) => E.draw((cv) => {
       if (dead) return;
       const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
-      const E = P.emblem;
-      // emblem bisa selesai digambar setelah animasi mulai (mis. memuat gambar logo): ukur dalam pose netral
+      // decal bisa selesai digambar setelah animasi mulai (mis. memuat gambar logo): ukur dalam pose netral
       const ry = pivot.rotation.y, py = pivot.position.y;
       pivot.rotation.y = 0; pivot.position.y = 0; pivot.updateMatrixWorld(true);
       const ray = new T.Raycaster(new T.Vector3(E.at[0] * s + mesh.position.x, E.at[1] * s + mesh.position.y, 3), new T.Vector3(0, 0, -1));
@@ -161,19 +162,19 @@ export function mountMascot(host, id, opts) {
       pivot.rotation.y = ry; pivot.position.y = py; pivot.updateMatrixWorld(true);
       if (!hit) return;
       const nrm = hit.face.normal.clone().normalize();
-      const mat = new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.55, metalness: 0, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+      const mat = new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: E.roughness == null ? 0.55 : E.roughness, metalness: 0, polygonOffset: true, polygonOffsetFactor: E.offset || -3, polygonOffsetUnits: E.offset || -3 });
       const gm = E.shape === 'circle' ? new T.CircleGeometry(E.size, 40) : new T.PlaneGeometry(E.size, E.size * (E.aspect || 1));
       const decal = new T.Mesh(gm, mat);
-      decal.position.copy(pt).addScaledVector(nrm, 0.006);
+      decal.position.copy(pt).addScaledVector(nrm, E.lift == null ? 0.006 : E.lift);
       decal.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(nrm, new T.Vector3(0, 0, 0), new T.Vector3(0, 1, 0)));
       mesh.add(decal);
-    });
+    }));
 
     /* kamera: dibingkai ke tinggi patokan, bukan ke tinggi maskot ini -> ukuran antar maskot konsisten */
     const dist = (CFG.refHeight * CFG.fit / 2) / Math.tan(T.MathUtils.degToRad(CFG.fov / 2));
     camera.position.set(0, CFG.cameraY, dist); camera.lookAt(0, 0, 0);
     const resize = () => {
-      const w = root.clientWidth || 190, h = root.clientHeight || 270;
+      const w = canvas.clientWidth || root.clientWidth || 190, h = canvas.clientHeight || 270;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       const d = dist * Math.max(1, (1.0 / camera.aspect) * 0.55);   // wadah lebar/pendek: jauhkan kamera agar badan utuh
