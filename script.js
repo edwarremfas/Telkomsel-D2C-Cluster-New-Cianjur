@@ -145,7 +145,7 @@ const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;
 const _d = new Date();
 const today0 = _d.getFullYear() + "-" + String(_d.getMonth() + 1).padStart(2, "0") + "-" + String(_d.getDate()).padStart(2, "0");
 const evs = [...(window.PROMO_EVENT || CONFIG.events)]
-  .filter(e => !e.sampai || e.sampai >= today0)
+  .filter(e => !e.hidden && (!e.mulai || e.mulai <= today0) && (!e.sampai || e.sampai >= today0))
   .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 $("#events").innerHTML = evs.map(e => `
   <article class="promo ${e.featured ? "featured" : ""} ${e.image ? "has-img" : ""} ${e.video ? "has-video" : ""} ${e.thumb ? "has-thumb" : ""}"${e.video ? ` data-video="${esc(e.video)}" data-wamsg="${esc(e.wa || "Halo kak, saya mau info lebih lanjut tentang " + e.title + ".")}" tabindex="0" role="button" aria-label="Putar video ${esc(e.title)}"` : ""}>
