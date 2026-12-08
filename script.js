@@ -169,8 +169,8 @@ vm.innerHTML = `<div class="vm-overlay" data-vclose></div>
   <div class="vm-box" role="dialog" aria-modal="true" aria-label="Video">
     <button type="button" class="vm-x" data-vclose aria-label="Tutup video">&times;</button>
     <div class="vm-frame"></div>
-    <a class="btn btn-red btn-sm vm-wa" target="_blank" rel="noopener">Tanya via WhatsApp</a>
-    <a class="vm-ig" target="_blank" rel="noopener">Buka di Instagram</a>
+    <a class="btn btn-red btn-sm vm-wa" href="${waLink('Halo kak, saya mau tanya event dan promo Telkomsel.')}" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+    <a class="vm-ig" href="https://www.instagram.com/${CONFIG.instagram}/" target="_blank" rel="noopener">Buka di Instagram</a>
   </div>`;
 document.body.appendChild(vm);
 let vmLast = null;
