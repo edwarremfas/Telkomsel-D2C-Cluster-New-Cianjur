@@ -31,6 +31,7 @@ button.g{background:var(--card);color:var(--fg);border:1px solid var(--line)}
 <script>
 var $=function(i){return document.getElementById(i)};
 if(!window.SB||!SB.url||!SB.key){document.body.innerHTML='<p>Isi <b>url</b> dan <b>key</b> di config.js dulu.</p>';throw 0}
+if(!window.supabase){document.body.innerHTML='<p>Gagal memuat library login. Cek koneksi internet lalu muat ulang.</p>';throw 0}
 var sb=supabase.createClient(SB.url,SB.key),promo,produk,tab='p';
 function h(t,a,k){var e=document.createElement(t);for(var x in a||{})e[x]=a[x];(k||[]).forEach(function(c){e.append(c)});return e}
 function say(t){$('msg').textContent=t}

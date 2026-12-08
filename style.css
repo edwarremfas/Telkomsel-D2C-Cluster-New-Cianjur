@@ -575,3 +575,4 @@ body.is-pb .fab{display:none}
 .promo-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
 .promo-actions .btn{margin-top:0}
 .promo.has-video:hover .btn-red{background:linear-gradient(135deg,#E0141C,#F2441B);transform:none}
+.promo.has-thumb .promo-body .btn{text-shadow:none}

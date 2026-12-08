@@ -8,7 +8,7 @@
     document.body.appendChild(s);
   }
   if (!c.url || !c.key) return load(0);
-  var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 3000);
+  var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 1500);
   fetch(c.url + "/rest/v1/site_data?select=key,value", {
     headers: { apikey: c.key, Authorization: "Bearer " + c.key }, signal: ctl.signal
   }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
