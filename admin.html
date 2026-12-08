@@ -127,27 +127,52 @@ function promoView(){
   var v=h('div');
   v.append(h('button',{textContent:'+ Kartu baru',onclick:function(){var c={art:'promo',tag:'Promo',date:'Setiap saat',title:'',text:''};promo.unshift(c);openC=c;touch();draw()}}));
   promo.forEach(function(c){v.append(card(c))});return v}
-/* ---------- Harga paket ---------- */
-function node(o,title){
-  var d=h('div');if(title)d.append(h('h3',{textContent:title}));
-  Object.keys(o).forEach(function(k){var x=o[k];
-    if(typeof x==='string'){d.append(field(o,k,k,k==='gambar'||k==='logo'))}
-    else if(Array.isArray(x)&&x.length&&x[0]&&('nama' in x[0])&&('harga' in x[0]||'keterangan' in x[0])){d.append(pkgs(x,k))}
-    else if(Array.isArray(x)){x.forEach(function(it,n){if(it&&typeof it==='object')d.append(node(it,(it.nama||k)+' #'+(n+1)))})}
-    else if(x&&typeof x==='object'){d.append(node(x,k))}});
-  return d}
-function pkgs(a,k){
-  var w=h('div',{className:'box'},[h('b',{textContent:'Paket'})]);
-  a.forEach(function(p,n){var r=h('div',{className:'row'});
-    ['nama','merek','harga','hargaCoret','keterangan','mulai','sampai'].forEach(function(f){if(f in p||['nama','harga','keterangan'].indexOf(f)>-1)r.append(field(p,f,f==='harga'?'harga (kosong = tanya harga)':f))});
-    r.append(h('button',{className:'g',textContent:'Hapus',onclick:function(){a.splice(n,1);touch();draw()}}));
-    w.append(r,h('hr'))});
-  w.append(h('button',{className:'g',textContent:'+ Paket',onclick:function(){a.push({nama:'',harga:'',keterangan:''});touch();draw()}}));
+/* ---------- Harga paket: dikelompokkan per merek ---------- */
+var sub='Simpati',KP='Kartu Perdana Telkomsel',PD='Paket Data Internet',BASE=['Simpati','by.U','Orbit','Internet Rumah'];
+function groups(){var g=BASE.slice();((produk[KP]||{}).paket||[]).forEach(function(p){if(p.merek&&g.indexOf(p.merek)<0)g.push(p.merek)});return g}
+function pkgList(a,filt,def,o){
+  o=o||{};var w=h('div'),last=null;
+  a.forEach(function(p){if(!filt(p))return;
+    if(o.group&&p.merek!==last){last=p.merek;w.append(h('h4',{textContent:p.merek||'Lainnya'}))}
+    var b=h('div',{className:'box'}),r=h('div',{className:'row'});
+    r.append(field(p,'nama','nama'));
+    if(!o.only){r.append(field(p,'harga','harga (kosong = tanya harga)'));r.append(field(p,'keterangan','keterangan'))}
+    b.append(r);
+    if(!o.only)b.append(h('details',{},[h('summary',{textContent:'Opsi lainnya'}),
+      h('div',{className:'row'},[field(p,'hargaCoret','harga coret (opsional)'),field(p,'mulai','mulai (YYYY-MM-DD)'),field(p,'sampai','sampai (YYYY-MM-DD)')].concat(o.group?[field(p,'merek','kelompok')]:[]))]));
+    b.append(h('button',{className:'g s',style:'margin-top:8px',textContent:'Hapus paket',onclick:function(){if(confirm('Hapus paket ini?')){a.splice(a.indexOf(p),1);touch();draw()}}}));
+    w.append(b)});
+  w.append(h('button',{className:'g',textContent:'+ Paket',onclick:function(){
+    var n=Object.assign(o.only?{nama:''}:{nama:'',harga:'',keterangan:''},def||{});
+    if(o.group&&a.length)n.merek=a[a.length-1].merek;a.push(n);touch();draw()}}));
   return w}
+function meta(o,withPoster){var d=h('div',{className:'box'});
+  d.append(field(o,'ringkasan','ringkasan',0,0,1));
+  if(withPoster)d.append(field(o,'gambar','poster promo',1));
+  d.append(h('label',{textContent:'diperbarui'}),h('input',{type:'date',value:o.diperbarui||'',onchange:function(){o.diperbarui=this.value;touch()}}));return d}
+function hargaView(){
+  var v=h('div'),bar=h('div',{className:'bar',style:'position:static'});
+  groups().forEach(function(g){bar.append(h('button',{className:g===sub?'s':'g s',textContent:g,onclick:function(){sub=g;draw()}}))});
+  v.append(bar);
+  var K=produk[KP],P=produk[PD],O=produk['Telkomsel Orbit'],R=produk['Internet Rumah'];
+  function miss(k){return h('p',{textContent:'Produk "'+k+'" tidak ada di data.'})}
+  if(sub==='Orbit'){if(!O)return v.append(miss('Telkomsel Orbit')),v;
+    v.append(h('h3',{textContent:'Telkomsel Orbit'}),meta(O,0),pkgList(O.paket,function(){return 1},{},{only:1}))}
+  else if(sub==='Internet Rumah'){if(!R)return v.append(miss('Internet Rumah')),v;
+    v.append(h('h3',{textContent:'Internet Rumah (IndiHome)'}),meta(R,1),pkgList(R.paket,function(){return 1},{},{group:1}))}
+  else{
+    if(K){v.append(h('h3',{textContent:'Kartu Perdana · '+sub}));
+      if(sub==='Simpati'){v.append(h('p',{className:'pvh',textContent:'Poster dan ringkasan di bawah berlaku untuk semua merek Kartu Perdana.'}),meta(K,1))}
+      v.append(pkgList(K.paket,function(p){return p.merek===sub},{merek:sub}))}
+    var pil=P&&(P.pilihan||[]).filter(function(x){return x.nama===sub})[0];
+    if(pil){v.append(h('h3',{textContent:'Paket Data · '+sub}),meta(pil,1),
+      h('details',{},[h('summary',{textContent:'Tampilan kartu (logo, warna)'}),h('div',{className:'box'},[field(pil,'logo','logo',1),field(pil,'warna','warna (kode hex)')])]),
+      pkgList(pil.paket,function(){return 1},{}))}}
+  return v}
 function draw(){var v=$('view');v.innerHTML='';
   $('tabP').className=tab==='p'?'':'g';$('tabH').className=tab==='h'?'':'g';
   if(tab==='p')v.append(promoView());
-  else Object.keys(produk).forEach(function(k){v.append(node(produk[k],k))});
+  else v.append(hargaView());
   $('bot').classList[dirty[tab]?'add':'remove']('dirty');$('save').textContent=tab==='p'?'Simpan promo':'Simpan harga'}
 function go(t){tab=t;say(dirty[t]?'Ada perubahan belum disimpan.':'');draw()}
 $('tabP').onclick=function(){go('p')};$('tabH').onclick=function(){go('h')};
