@@ -10,7 +10,6 @@
 <meta name="geo.region" content="ID-JB">
 <meta name="geo.placename" content="Cianjur">
 <link rel="preconnect" href="https://pzuwrdmkqrdljtgiwemw.supabase.co" crossorigin>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <meta name="theme-color" content="#EC1D25">
 <!-- Search Console: isi kode verifikasi lalu hapus tanda komentar -->
 <!-- <meta name="google-site-verification" content="KODE_DARI_SEARCH_CONSOLE"> -->
@@ -280,8 +279,8 @@
         <dt><svg class="ic" width="20" height="20"><use href="#i-clock"/></svg>Jam layanan</dt><dd id="hours"></dd>
       </dl>
       <div class="mascot-stage" data-mascot-stage>
-        <div class="ms-view" data-view="bayu"><div data-bayu></div></div>
-        <div class="ms-view" data-view="simpa" hidden><div data-simpa></div></div>
+        <div class="ms-view" data-view="bayu"><div data-mascot="bayu"></div></div>
+        <div class="ms-view" data-view="simpa" hidden><div data-mascot="simpa"></div></div>
         <div class="ms-switch" role="group" aria-label="Pilih maskot">
           <button type="button" data-pick="bayu" aria-pressed="true">Bayu · by.U</button>
           <button type="button" data-pick="simpa" aria-pressed="false">Simpa · Simpati</button>
@@ -430,9 +429,7 @@
 <script src="promo-event.js"></script>
 <script src="config.js"></script>
 <script src="live-data.js"></script>
-<script>window.BAYU_CONFIG = { modelUrls: ['/models/bayu.glb'] };</script>
-<script src="bayu.js" defer></script>
-<script type="module" src="simpa-mascot.js"></script>
+<script type="module" src="mascot-mount.js"></script>
 <script src="mascot-stage.js" defer></script>
 </body>
 </html>

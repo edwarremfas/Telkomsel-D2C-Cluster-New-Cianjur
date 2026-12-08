@@ -36,3 +36,20 @@ Buka `script.js`, edit bagian `CONFIG` paling atas:
 - Bentuk: **Strip 2×6** (3–4 foto), **Postcard 4×6** (1, 2, 4, atau 6 foto), **Polaroid 1:1**, **Wide**. Ukuran dan posisi tiap bentuk ada di fungsi `plan()` pada `photobox.js`.
 - Teks bingkai (judul, teks bawah, tanggal) bisa diedit pengunjung. Isi awalnya ada di atribut `value` pada `#pbT1`, `#pbT2` di `index.html`.
 - Hasil diunduh sebagai JPG. Menambah warna bingkai: tambah baris di `FRAMES` (`photobox.js`) dan satu chip di bagian "Warna bingkai" pada `index.html`.
+
+
+## Maskot 3D (Bayu & Simpa)
+Satu mesin render untuk kedua maskot, jadi cahaya, kamera, material dan interaksi selalu sama.
+
+| File | Isi |
+|---|---|
+| `mascot-presets.js` | **Satu-satunya file yang diedit untuk mengelola maskot**: lokasi model, tinggi relatif (`height`), warna & zona, titik putar, emblem dada, kalimat balon. `SHARED` = cahaya/kamera/material untuk semua maskot. |
+| `mascot-core.js` | Mesin render: baca `.glb`, warnai, cahaya studio, putar 360°, ketuk melompat, balon ucapan + tombol WhatsApp. |
+| `mascot-mount.js` | Memasang otomatis setiap `<div data-mascot="bayu">` / `"simpa"` (dimuat malas). |
+| `mascot-stage.js` | Tombol ganti Bayu/Simpa di bagian Kontak. |
+| `maskot-demo.html` | Halaman uji internal (noindex): Simpa saja, Bayu saja, berdampingan. |
+| `legacy/` | Skrip lama (`bayu.js`, `simpa-mascot.js`), tidak dipakai; simpan untuk jaga-jaga. |
+
+Menampilkan maskot di mana saja: `<div data-mascot="simpa" style="height:340px"></div>` + `<script type="module" src="mascot-mount.js"></script>`.
+Menambah maskot baru: letakkan `models/nama.glb` (huruf kecil), tambah satu blok di `PRESETS`.
+Ubah selisih tinggi Bayu-Simpa: `height` di preset (Bayu 1, Simpa 0.95).

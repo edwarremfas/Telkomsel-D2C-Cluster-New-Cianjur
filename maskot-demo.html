@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo maskot 3D · Bayu & Simpa</title>
+<style>
+  body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f4f6fb;color:#172337}
+  main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.4rem;margin:0 0 4px} p{margin:0 0 20px;color:#52607a}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:#fff;border-radius:16px;padding:12px;box-shadow:0 4px 18px rgba(23,35,55,.08)}
+  .card h2{font-size:.95rem;margin:0 0 8px}
+  .box{height:380px}
+  code{background:#e8ecf5;padding:1px 6px;border-radius:6px;font-size:.85em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Demo maskot 3D</h1>
+  <p>Halaman uji internal (tidak diindeks). Tiap maskot berdiri sendiri: cukup <code>&lt;div data-mascot="simpa"&gt;</code> atau <code>"bayu"</code>.</p>
+  <div class="grid">
+    <section class="card"><h2>Simpa saja</h2><div class="box" data-mascot="simpa"></div></section>
+    <section class="card"><h2>Bayu saja</h2><div class="box" data-mascot="bayu"></div></section>
+    <section class="card" style="grid-column:1/-1"><h2>Berdampingan (skala sama, Simpa sedikit lebih pendek)</h2>
+      <div class="box" style="display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:640px;margin:0 auto">
+        <div data-mascot="bayu" style="height:100%"></div><div data-mascot="simpa" style="height:100%"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module" src="mascot-mount.js"></script>
+</body>
+</html>
